@@ -1,0 +1,35 @@
+# Shared training configuration
+dataset:
+  root: datasets/mass_buildings
+  crop_size: 320
+  samples_per_image: 12   # 137 * 12 = 1644 iters/epoch at batch 8 -> ~205 iter
+  valid_pixel_thresh: 0.5
+
+train:
+  epochs: 40
+  batch_size: 8
+  num_workers: 2
+  warmup_epochs: 2
+  optimizer: adamw
+  weight_decay: 1.0e-4
+  lr_schedule: poly
+  poly_power: 0.9
+  amp: true                # mixed-precision
+  grad_clip: 1.0
+  log_every: 25
+  val_every: 1
+  save_best: iou
+
+loss:
+  bce_weight: 1.0
+  dice_weight: 1.0
+
+eval:
+  crop: 320
+  stride: 288
+  threshold: 0.5
+  boundary_dilate_px: 2
+
+seed: 42
+output_dir: outputs
+checkpoints_dir: checkpoints

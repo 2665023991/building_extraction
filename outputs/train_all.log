@@ -1,0 +1,1491 @@
+==========================================
+  Training U-Net (ResNet-34), epochs=40
+==========================================
+[cfg] {
+  "dataset": {
+    "root": "datasets/mass_buildings",
+    "crop_size": 320,
+    "samples_per_image": 12,
+    "valid_pixel_thresh": 0.5
+  },
+  "train": {
+    "epochs": 40,
+    "batch_size": 8,
+    "num_workers": 2,
+    "warmup_epochs": 2,
+    "optimizer": "adamw",
+    "weight_decay": 0.0001,
+    "lr_schedule": "poly",
+    "poly_power": 0.9,
+    "amp": true,
+    "grad_clip": 1.0,
+    "log_every": 25,
+    "val_every": 1,
+    "save_best": "iou",
+    "lr": 0.0001
+  },
+  "loss": {
+    "bce_weight": 1.0,
+    "dice_weight": 1.0
+  },
+  "eval": {
+    "crop": 320,
+    "stride": 288,
+    "threshold": 0.5,
+    "boundary_dilate_px": 2
+  },
+  "seed": 42,
+  "output_dir": "outputs",
+  "checkpoints_dir": "checkpoints",
+  "model": "unet_resnet34"
+}
+[device] cuda | tag=unet_resnet34
+[data] train pairs=137 samples/epoch=1644
+[model] unet_resnet34 params=24.44M
+D:\Project\Ò£¸Ð\building_extraction\engine\train.py:105: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=cfg["train"]["amp"])
+D:\Project\Ò£¸Ð\building_extraction\engine\train.py:129: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=cfg["train"]["amp"]):
+  ep1/40 it25/205 lr=6.10e-06 loss=1.7646
+  ep1/40 it50/205 lr=1.22e-05 loss=1.7529
+  ep1/40 it75/205 lr=1.83e-05 loss=1.7264
+  ep1/40 it100/205 lr=2.44e-05 loss=1.6951
+  ep1/40 it125/205 lr=3.05e-05 loss=1.6540
+  ep1/40 it150/205 lr=3.66e-05 loss=1.6080
+  ep1/40 it175/205 lr=4.27e-05 loss=1.5628
+  ep1/40 it200/205 lr=4.88e-05 loss=1.5228
+[epoch 1] train_loss=1.5151 time=46.5s
+[val] IoU=37.76 F1=54.82 P=41.87 R=79.37 BF=51.52 time=2.2s
+  -> saved best (IoU=37.76)
+  ep2/40 it25/205 lr=5.61e-05 loss=1.1658
+  ep2/40 it50/205 lr=6.22e-05 loss=1.1451
+  ep2/40 it75/205 lr=6.83e-05 loss=1.1303
+  ep2/40 it100/205 lr=7.44e-05 loss=1.1154
+  ep2/40 it125/205 lr=8.05e-05 loss=1.1052
+  ep2/40 it150/205 lr=8.66e-05 loss=1.0862
+  ep2/40 it175/205 lr=9.27e-05 loss=1.0683
+  ep2/40 it200/205 lr=9.88e-05 loss=1.0520
+[epoch 2] train_loss=1.0480 time=45.9s
+[val] IoU=51.93 F1=68.36 P=62.12 R=76.00 BF=72.96 time=2.2s
+  -> saved best (IoU=51.93)
+  ep3/40 it25/205 lr=9.97e-05 loss=0.9218
+  ep3/40 it50/205 lr=9.94e-05 loss=0.9041
+  ep3/40 it75/205 lr=9.91e-05 loss=0.8872
+  ep3/40 it100/205 lr=9.89e-05 loss=0.8690
+  ep3/40 it125/205 lr=9.86e-05 loss=0.8577
+  ep3/40 it150/205 lr=9.83e-05 loss=0.8450
+  ep3/40 it175/205 lr=9.80e-05 loss=0.8314
+  ep3/40 it200/205 lr=9.77e-05 loss=0.8214
+[epoch 3] train_loss=0.8204 time=37.8s
+[val] IoU=55.83 F1=71.65 P=67.00 R=76.99 BF=76.98 time=1.2s
+  -> saved best (IoU=55.83)
+  ep4/40 it25/205 lr=9.74e-05 loss=0.7271
+  ep4/40 it50/205 lr=9.71e-05 loss=0.7272
+  ep4/40 it75/205 lr=9.68e-05 loss=0.7208
+  ep4/40 it100/205 lr=9.65e-05 loss=0.7101
+  ep4/40 it125/205 lr=9.62e-05 loss=0.7050
+  ep4/40 it150/205 lr=9.59e-05 loss=0.7027
+  ep4/40 it175/205 lr=9.56e-05 loss=0.7003
+  ep4/40 it200/205 lr=9.53e-05 loss=0.6935
+[epoch 4] train_loss=0.6917 time=23.4s
+[val] IoU=58.76 F1=74.02 P=69.68 R=78.93 BF=79.90 time=1.2s
+  -> saved best (IoU=58.76)
+  ep5/40 it25/205 lr=9.50e-05 loss=0.6348
+  ep5/40 it50/205 lr=9.47e-05 loss=0.6374
+  ep5/40 it75/205 lr=9.44e-05 loss=0.6334
+  ep5/40 it100/205 lr=9.41e-05 loss=0.6295
+  ep5/40 it125/205 lr=9.38e-05 loss=0.6385
+  ep5/40 it150/205 lr=9.35e-05 loss=0.6361
+  ep5/40 it175/205 lr=9.32e-05 loss=0.6354
+  ep5/40 it200/205 lr=9.29e-05 loss=0.6323
+[epoch 5] train_loss=0.6325 time=23.1s
+[val] IoU=59.51 F1=74.62 P=71.66 R=77.83 BF=81.11 time=1.2s
+  -> saved best (IoU=59.51)
+  ep6/40 it25/205 lr=9.26e-05 loss=0.6162
+  ep6/40 it50/205 lr=9.23e-05 loss=0.6110
+  ep6/40 it75/205 lr=9.20e-05 loss=0.6071
+  ep6/40 it100/205 lr=9.17e-05 loss=0.6112
+  ep6/40 it125/205 lr=9.14e-05 loss=0.6045
+  ep6/40 it150/205 lr=9.11e-05 loss=0.6031
+  ep6/40 it175/205 lr=9.08e-05 loss=0.6015
+  ep6/40 it200/205 lr=9.05e-05 loss=0.6038
+[epoch 6] train_loss=0.6037 time=23.0s
+[val] IoU=58.50 F1=73.82 P=77.69 R=70.32 BF=82.89 time=1.2s
+  ep7/40 it25/205 lr=9.02e-05 loss=0.5773
+  ep7/40 it50/205 lr=8.99e-05 loss=0.5734
+  ep7/40 it75/205 lr=8.96e-05 loss=0.5719
+  ep7/40 it100/205 lr=8.93e-05 loss=0.5780
+  ep7/40 it125/205 lr=8.90e-05 loss=0.5810
+  ep7/40 it150/205 lr=8.87e-05 loss=0.5812
+  ep7/40 it175/205 lr=8.84e-05 loss=0.5839
+  ep7/40 it200/205 lr=8.81e-05 loss=0.5882
+[epoch 7] train_loss=0.5876 time=23.1s
+[val] IoU=61.43 F1=76.11 P=77.44 R=74.82 BF=83.64 time=1.2s
+  -> saved best (IoU=61.43)
+  ep8/40 it25/205 lr=8.78e-05 loss=0.5674
+  ep8/40 it50/205 lr=8.75e-05 loss=0.5576
+  ep8/40 it75/205 lr=8.72e-05 loss=0.5578
+  ep8/40 it100/205 lr=8.69e-05 loss=0.5574
+  ep8/40 it125/205 lr=8.66e-05 loss=0.5557
+  ep8/40 it150/205 lr=8.63e-05 loss=0.5558
+  ep8/40 it175/205 lr=8.60e-05 loss=0.5533
+  ep8/40 it200/205 lr=8.57e-05 loss=0.5496
+[epoch 8] train_loss=0.5499 time=23.1s
+[val] IoU=60.14 F1=75.11 P=76.65 R=73.63 BF=83.58 time=1.2s
+  ep9/40 it25/205 lr=8.54e-05 loss=0.5744
+  ep9/40 it50/205 lr=8.51e-05 loss=0.5699
+  ep9/40 it75/205 lr=8.48e-05 loss=0.5700
+  ep9/40 it100/205 lr=8.45e-05 loss=0.5727
+  ep9/40 it125/205 lr=8.42e-05 loss=0.5642
+  ep9/40 it150/205 lr=8.39e-05 loss=0.5670
+  ep9/40 it175/205 lr=8.36e-05 loss=0.5640
+  ep9/40 it200/205 lr=8.33e-05 loss=0.5632
+[epoch 9] train_loss=0.5633 time=22.9s
+[val] IoU=62.56 F1=76.97 P=76.96 R=76.97 BF=84.04 time=1.2s
+  -> saved best (IoU=62.56)
+  ep10/40 it25/205 lr=8.30e-05 loss=0.5357
+  ep10/40 it50/205 lr=8.27e-05 loss=0.5441
+  ep10/40 it75/205 lr=8.24e-05 loss=0.5461
+  ep10/40 it100/205 lr=8.21e-05 loss=0.5473
+  ep10/40 it125/205 lr=8.18e-05 loss=0.5464
+  ep10/40 it150/205 lr=8.15e-05 loss=0.5490
+  ep10/40 it175/205 lr=8.12e-05 loss=0.5492
+  ep10/40 it200/205 lr=8.09e-05 loss=0.5503
+[epoch 10] train_loss=0.5498 time=22.8s
+[val] IoU=60.51 F1=75.40 P=75.85 R=74.95 BF=83.73 time=1.2s
+  ep11/40 it25/205 lr=8.06e-05 loss=0.5307
+  ep11/40 it50/205 lr=8.03e-05 loss=0.5462
+  ep11/40 it75/205 lr=8.00e-05 loss=0.5522
+  ep11/40 it100/205 lr=7.97e-05 loss=0.5534
+  ep11/40 it125/205 lr=7.94e-05 loss=0.5527
+  ep11/40 it150/205 lr=7.91e-05 loss=0.5550
+  ep11/40 it175/205 lr=7.88e-05 loss=0.5505
+  ep11/40 it200/205 lr=7.85e-05 loss=0.5491
+[epoch 11] train_loss=0.5492 time=23.1s
+[val] IoU=60.52 F1=75.40 P=75.93 R=74.88 BF=84.21 time=1.2s
+  ep12/40 it25/205 lr=7.81e-05 loss=0.5197
+  ep12/40 it50/205 lr=7.78e-05 loss=0.5072
+  ep12/40 it75/205 lr=7.75e-05 loss=0.5184
+  ep12/40 it100/205 lr=7.72e-05 loss=0.5278
+  ep12/40 it125/205 lr=7.69e-05 loss=0.5262
+  ep12/40 it150/205 lr=7.66e-05 loss=0.5273
+  ep12/40 it175/205 lr=7.63e-05 loss=0.5273
+  ep12/40 it200/205 lr=7.60e-05 loss=0.5282
+[epoch 12] train_loss=0.5298 time=23.0s
+[val] IoU=60.10 F1=75.08 P=78.85 R=71.65 BF=84.71 time=1.2s
+  ep13/40 it25/205 lr=7.57e-05 loss=0.5067
+  ep13/40 it50/205 lr=7.54e-05 loss=0.5140
+  ep13/40 it75/205 lr=7.51e-05 loss=0.5211
+  ep13/40 it100/205 lr=7.48e-05 loss=0.5181
+  ep13/40 it125/205 lr=7.45e-05 loss=0.5237
+  ep13/40 it150/205 lr=7.42e-05 loss=0.5233
+  ep13/40 it175/205 lr=7.39e-05 loss=0.5248
+  ep13/40 it200/205 lr=7.36e-05 loss=0.5245
+[epoch 13] train_loss=0.5247 time=23.3s
+[val] IoU=60.22 F1=75.17 P=77.49 R=72.99 BF=84.82 time=1.2s
+  ep14/40 it25/205 lr=7.32e-05 loss=0.5046
+  ep14/40 it50/205 lr=7.29e-05 loss=0.5167
+  ep14/40 it75/205 lr=7.26e-05 loss=0.5141
+  ep14/40 it100/205 lr=7.23e-05 loss=0.5137
+  ep14/40 it125/205 lr=7.20e-05 loss=0.5065
+  ep14/40 it150/205 lr=7.17e-05 loss=0.5014
+  ep14/40 it175/205 lr=7.14e-05 loss=0.5043
+  ep14/40 it200/205 lr=7.11e-05 loss=0.5046
+[epoch 14] train_loss=0.5047 time=23.3s
+[val] IoU=61.60 F1=76.23 P=77.32 R=75.18 BF=84.58 time=1.2s
+  ep15/40 it25/205 lr=7.08e-05 loss=0.4853
+  ep15/40 it50/205 lr=7.05e-05 loss=0.4881
+  ep15/40 it75/205 lr=7.02e-05 loss=0.5003
+  ep15/40 it100/205 lr=6.99e-05 loss=0.4973
+  ep15/40 it125/205 lr=6.96e-05 loss=0.4978
+  ep15/40 it150/205 lr=6.93e-05 loss=0.4938
+  ep15/40 it175/205 lr=6.90e-05 loss=0.4948
+  ep15/40 it200/205 lr=6.87e-05 loss=0.4950
+[epoch 15] train_loss=0.4950 time=23.1s
+[val] IoU=62.94 F1=77.26 P=75.41 R=79.20 BF=84.45 time=1.2s
+  -> saved best (IoU=62.94)
+  ep16/40 it25/205 lr=6.83e-05 loss=0.5019
+  ep16/40 it50/205 lr=6.80e-05 loss=0.4758
+  ep16/40 it75/205 lr=6.77e-05 loss=0.4770
+  ep16/40 it100/205 lr=6.74e-05 loss=0.4752
+  ep16/40 it125/205 lr=6.71e-05 loss=0.4661
+  ep16/40 it150/205 lr=6.68e-05 loss=0.4636
+  ep16/40 it175/205 lr=6.65e-05 loss=0.4627
+  ep16/40 it200/205 lr=6.62e-05 loss=0.4625
+[epoch 16] train_loss=0.4648 time=23.0s
+[val] IoU=62.78 F1=77.13 P=78.45 R=75.85 BF=85.42 time=1.2s
+  ep17/40 it25/205 lr=6.58e-05 loss=0.4523
+  ep17/40 it50/205 lr=6.55e-05 loss=0.4731
+  ep17/40 it75/205 lr=6.52e-05 loss=0.4695
+  ep17/40 it100/205 lr=6.49e-05 loss=0.4634
+  ep17/40 it125/205 lr=6.46e-05 loss=0.4639
+  ep17/40 it150/205 lr=6.43e-05 loss=0.4611
+  ep17/40 it175/205 lr=6.40e-05 loss=0.4577
+  ep17/40 it200/205 lr=6.37e-05 loss=0.4582
+[epoch 17] train_loss=0.4593 time=23.1s
+[val] IoU=61.91 F1=76.47 P=78.21 R=74.81 BF=85.27 time=1.2s
+  ep18/40 it25/205 lr=6.34e-05 loss=0.4566
+  ep18/40 it50/205 lr=6.30e-05 loss=0.4565
+  ep18/40 it75/205 lr=6.27e-05 loss=0.4426
+  ep18/40 it100/205 lr=6.24e-05 loss=0.4491
+  ep18/40 it125/205 lr=6.21e-05 loss=0.4504
+  ep18/40 it150/205 lr=6.18e-05 loss=0.4523
+  ep18/40 it175/205 lr=6.15e-05 loss=0.4510
+  ep18/40 it200/205 lr=6.12e-05 loss=0.4513
+[epoch 18] train_loss=0.4510 time=23.2s
+[val] IoU=62.37 F1=76.82 P=78.08 R=75.61 BF=85.47 time=1.1s
+  ep19/40 it25/205 lr=6.09e-05 loss=0.4702
+  ep19/40 it50/205 lr=6.05e-05 loss=0.4661
+  ep19/40 it75/205 lr=6.02e-05 loss=0.4684
+  ep19/40 it100/205 lr=5.99e-05 loss=0.4618
+  ep19/40 it125/205 lr=5.96e-05 loss=0.4568
+  ep19/40 it150/205 lr=5.93e-05 loss=0.4534
+  ep19/40 it175/205 lr=5.90e-05 loss=0.4474
+  ep19/40 it200/205 lr=5.87e-05 loss=0.4486
+[epoch 19] train_loss=0.4487 time=22.8s
+[val] IoU=62.49 F1=76.92 P=77.85 R=76.01 BF=85.43 time=1.2s
+  ep20/40 it25/205 lr=5.83e-05 loss=0.4330
+  ep20/40 it50/205 lr=5.80e-05 loss=0.4410
+  ep20/40 it75/205 lr=5.77e-05 loss=0.4433
+  ep20/40 it100/205 lr=5.74e-05 loss=0.4552
+  ep20/40 it125/205 lr=5.71e-05 loss=0.4456
+  ep20/40 it150/205 lr=5.68e-05 loss=0.4481
+  ep20/40 it175/205 lr=5.65e-05 loss=0.4516
+  ep20/40 it200/205 lr=5.62e-05 loss=0.4516
+[epoch 20] train_loss=0.4524 time=22.8s
+[val] IoU=62.67 F1=77.05 P=78.08 R=76.05 BF=85.43 time=1.2s
+  ep21/40 it25/205 lr=5.58e-05 loss=0.4722
+  ep21/40 it50/205 lr=5.55e-05 loss=0.4571
+  ep21/40 it75/205 lr=5.52e-05 loss=0.4487
+  ep21/40 it100/205 lr=5.49e-05 loss=0.4456
+  ep21/40 it125/205 lr=5.46e-05 loss=0.4398
+  ep21/40 it150/205 lr=5.43e-05 loss=0.4374
+  ep21/40 it175/205 lr=5.40e-05 loss=0.4399
+  ep21/40 it200/205 lr=5.37e-05 loss=0.4387
+[epoch 21] train_loss=0.4385 time=22.6s
+[val] IoU=63.39 F1=77.59 P=77.21 R=77.98 BF=85.48 time=1.2s
+  -> saved best (IoU=63.39)
+  ep22/40 it25/205 lr=5.33e-05 loss=0.4120
+  ep22/40 it50/205 lr=5.30e-05 loss=0.4178
+  ep22/40 it75/205 lr=5.27e-05 loss=0.4206
+  ep22/40 it100/205 lr=5.24e-05 loss=0.4250
+  ep22/40 it125/205 lr=5.21e-05 loss=0.4288
+  ep22/40 it150/205 lr=5.17e-05 loss=0.4333
+  ep22/40 it175/205 lr=5.14e-05 loss=0.4322
+  ep22/40 it200/205 lr=5.11e-05 loss=0.4308
+[epoch 22] train_loss=0.4316 time=22.7s
+[val] IoU=63.03 F1=77.32 P=76.53 R=78.13 BF=85.25 time=1.2s
+  ep23/40 it25/205 lr=5.07e-05 loss=0.4207
+  ep23/40 it50/205 lr=5.04e-05 loss=0.4309
+  ep23/40 it75/205 lr=5.01e-05 loss=0.4310
+  ep23/40 it100/205 lr=4.98e-05 loss=0.4360
+  ep23/40 it125/205 lr=4.95e-05 loss=0.4311
+  ep23/40 it150/205 lr=4.92e-05 loss=0.4338
+  ep23/40 it175/205 lr=4.89e-05 loss=0.4300
+  ep23/40 it200/205 lr=4.86e-05 loss=0.4289
+[epoch 23] train_loss=0.4282 time=22.8s
+[val] IoU=63.31 F1=77.54 P=76.57 R=78.53 BF=85.48 time=1.2s
+  ep24/40 it25/205 lr=4.82e-05 loss=0.4547
+  ep24/40 it50/205 lr=4.79e-05 loss=0.4395
+  ep24/40 it75/205 lr=4.76e-05 loss=0.4353
+  ep24/40 it100/205 lr=4.72e-05 loss=0.4398
+  ep24/40 it125/205 lr=4.69e-05 loss=0.4417
+  ep24/40 it150/205 lr=4.66e-05 loss=0.4445
+  ep24/40 it175/205 lr=4.63e-05 loss=0.4422
+  ep24/40 it200/205 lr=4.60e-05 loss=0.4387
+[epoch 24] train_loss=0.4377 time=22.8s
+[val] IoU=62.42 F1=76.86 P=79.15 R=74.70 BF=85.80 time=1.2s
+  ep25/40 it25/205 lr=4.56e-05 loss=0.4094
+  ep25/40 it50/205 lr=4.53e-05 loss=0.4086
+  ep25/40 it75/205 lr=4.50e-05 loss=0.4131
+  ep25/40 it100/205 lr=4.47e-05 loss=0.4256
+  ep25/40 it125/205 lr=4.43e-05 loss=0.4272
+  ep25/40 it150/205 lr=4.40e-05 loss=0.4242
+  ep25/40 it175/205 lr=4.37e-05 loss=0.4226
+  ep25/40 it200/205 lr=4.34e-05 loss=0.4211
+[epoch 25] train_loss=0.4193 time=23.1s
+[val] IoU=62.94 F1=77.26 P=78.58 R=75.97 BF=86.00 time=1.2s
+  ep26/40 it25/205 lr=4.30e-05 loss=0.4220
+  ep26/40 it50/205 lr=4.27e-05 loss=0.4110
+  ep26/40 it75/205 lr=4.24e-05 loss=0.4222
+  ep26/40 it100/205 lr=4.21e-05 loss=0.4203
+  ep26/40 it125/205 lr=4.17e-05 loss=0.4157
+  ep26/40 it150/205 lr=4.14e-05 loss=0.4188
+  ep26/40 it175/205 lr=4.11e-05 loss=0.4170
+  ep26/40 it200/205 lr=4.08e-05 loss=0.4200
+[epoch 26] train_loss=0.4186 time=22.7s
+[val] IoU=63.91 F1=77.98 P=77.97 R=77.99 BF=85.94 time=1.2s
+  -> saved best (IoU=63.91)
+  ep27/40 it25/205 lr=4.04e-05 loss=0.4262
+  ep27/40 it50/205 lr=4.01e-05 loss=0.4211
+  ep27/40 it75/205 lr=3.98e-05 loss=0.4196
+  ep27/40 it100/205 lr=3.94e-05 loss=0.4214
+  ep27/40 it125/205 lr=3.91e-05 loss=0.4145
+  ep27/40 it150/205 lr=3.88e-05 loss=0.4137
+  ep27/40 it175/205 lr=3.85e-05 loss=0.4154
+  ep27/40 it200/205 lr=3.82e-05 loss=0.4183
+[epoch 27] train_loss=0.4185 time=22.9s
+[val] IoU=63.78 F1=77.88 P=78.10 R=77.67 BF=85.80 time=1.2s
+  ep28/40 it25/205 lr=3.78e-05 loss=0.4188
+  ep28/40 it50/205 lr=3.75e-05 loss=0.4183
+  ep28/40 it75/205 lr=3.71e-05 loss=0.4125
+  ep28/40 it100/205 lr=3.68e-05 loss=0.4063
+  ep28/40 it125/205 lr=3.65e-05 loss=0.4092
+  ep28/40 it150/205 lr=3.62e-05 loss=0.4118
+  ep28/40 it175/205 lr=3.58e-05 loss=0.4130
+  ep28/40 it200/205 lr=3.55e-05 loss=0.4135
+[epoch 28] train_loss=0.4136 time=23.1s
+[val] IoU=63.99 F1=78.04 P=78.21 R=77.86 BF=85.97 time=1.2s
+  -> saved best (IoU=63.99)
+  ep29/40 it25/205 lr=3.51e-05 loss=0.4384
+  ep29/40 it50/205 lr=3.48e-05 loss=0.4184
+  ep29/40 it75/205 lr=3.45e-05 loss=0.4085
+  ep29/40 it100/205 lr=3.42e-05 loss=0.4108
+  ep29/40 it125/205 lr=3.38e-05 loss=0.4122
+  ep29/40 it150/205 lr=3.35e-05 loss=0.4149
+  ep29/40 it175/205 lr=3.32e-05 loss=0.4156
+  ep29/40 it200/205 lr=3.28e-05 loss=0.4138
+[epoch 29] train_loss=0.4132 time=22.9s
+[val] IoU=62.99 F1=77.29 P=78.85 R=75.79 BF=86.21 time=1.2s
+  ep30/40 it25/205 lr=3.25e-05 loss=0.4138
+  ep30/40 it50/205 lr=3.21e-05 loss=0.4026
+  ep30/40 it75/205 lr=3.18e-05 loss=0.4070
+  ep30/40 it100/205 lr=3.15e-05 loss=0.4151
+  ep30/40 it125/205 lr=3.11e-05 loss=0.4141
+  ep30/40 it150/205 lr=3.08e-05 loss=0.4107
+  ep30/40 it175/205 lr=3.05e-05 loss=0.4098
+  ep30/40 it200/205 lr=3.02e-05 loss=0.4117
+[epoch 30] train_loss=0.4112 time=23.0s
+[val] IoU=63.84 F1=77.93 P=78.22 R=77.65 BF=86.01 time=1.2s
+  ep31/40 it25/205 lr=2.98e-05 loss=0.4302
+  ep31/40 it50/205 lr=2.94e-05 loss=0.4223
+  ep31/40 it75/205 lr=2.91e-05 loss=0.4265
+  ep31/40 it100/205 lr=2.88e-05 loss=0.4229
+  ep31/40 it125/205 lr=2.84e-05 loss=0.4190
+  ep31/40 it150/205 lr=2.81e-05 loss=0.4153
+  ep31/40 it175/205 lr=2.78e-05 loss=0.4132
+  ep31/40 it200/205 lr=2.74e-05 loss=0.4119
+[epoch 31] train_loss=0.4119 time=23.2s
+[val] IoU=63.85 F1=77.94 P=78.07 R=77.81 BF=86.12 time=1.2s
+  ep32/40 it25/205 lr=2.70e-05 loss=0.4264
+  ep32/40 it50/205 lr=2.67e-05 loss=0.4150
+  ep32/40 it75/205 lr=2.64e-05 loss=0.4109
+  ep32/40 it100/205 lr=2.60e-05 loss=0.4113
+  ep32/40 it125/205 lr=2.57e-05 loss=0.4164
+  ep32/40 it150/205 lr=2.54e-05 loss=0.4164
+  ep32/40 it175/205 lr=2.50e-05 loss=0.4135
+  ep32/40 it200/205 lr=2.47e-05 loss=0.4151
+[epoch 32] train_loss=0.4158 time=23.2s
+[val] IoU=63.78 F1=77.89 P=78.49 R=77.29 BF=86.16 time=1.3s
+  ep33/40 it25/205 lr=2.43e-05 loss=0.4141
+  ep33/40 it50/205 lr=2.39e-05 loss=0.4162
+  ep33/40 it75/205 lr=2.36e-05 loss=0.4120
+  ep33/40 it100/205 lr=2.33e-05 loss=0.4085
+  ep33/40 it125/205 lr=2.29e-05 loss=0.4044
+  ep33/40 it150/205 lr=2.26e-05 loss=0.4015
+  ep33/40 it175/205 lr=2.22e-05 loss=0.3978
+  ep33/40 it200/205 lr=2.19e-05 loss=0.3971
+[epoch 33] train_loss=0.3973 time=23.2s
+[val] IoU=64.21 F1=78.20 P=79.00 R=77.42 BF=86.31 time=1.2s
+  -> saved best (IoU=64.21)
+  ep34/40 it25/205 lr=2.15e-05 loss=0.4162
+  ep34/40 it50/205 lr=2.11e-05 loss=0.4055
+  ep34/40 it75/205 lr=2.08e-05 loss=0.4007
+  ep34/40 it100/205 lr=2.05e-05 loss=0.3964
+  ep34/40 it125/205 lr=2.01e-05 loss=0.4008
+  ep34/40 it150/205 lr=1.98e-05 loss=0.3975
+  ep34/40 it175/205 lr=1.94e-05 loss=0.4010
+  ep34/40 it200/205 lr=1.91e-05 loss=0.3999
+[epoch 34] train_loss=0.3989 time=22.8s
+[val] IoU=63.81 F1=77.91 P=77.22 R=78.62 BF=86.26 time=1.2s
+  ep35/40 it25/205 lr=1.87e-05 loss=0.4065
+  ep35/40 it50/205 lr=1.83e-05 loss=0.4113
+  ep35/40 it75/205 lr=1.80e-05 loss=0.4092
+  ep35/40 it100/205 lr=1.76e-05 loss=0.4095
+  ep35/40 it125/205 lr=1.73e-05 loss=0.4109
+  ep35/40 it150/205 lr=1.69e-05 loss=0.4052
+  ep35/40 it175/205 lr=1.66e-05 loss=0.4048
+  ep35/40 it200/205 lr=1.62e-05 loss=0.4053
+[epoch 35] train_loss=0.4058 time=23.0s
+[val] IoU=63.71 F1=77.83 P=77.17 R=78.50 BF=86.02 time=1.2s
+  ep36/40 it25/205 lr=1.58e-05 loss=0.4282
+  ep36/40 it50/205 lr=1.54e-05 loss=0.4156
+  ep36/40 it75/205 lr=1.51e-05 loss=0.4124
+  ep36/40 it100/205 lr=1.47e-05 loss=0.4043
+  ep36/40 it125/205 lr=1.44e-05 loss=0.4011
+  ep36/40 it150/205 lr=1.40e-05 loss=0.4009
+  ep36/40 it175/205 lr=1.36e-05 loss=0.3995
+  ep36/40 it200/205 lr=1.33e-05 loss=0.4005
+[epoch 36] train_loss=0.4004 time=22.8s
+[val] IoU=64.20 F1=78.19 P=77.69 R=78.71 BF=86.16 time=1.2s
+  ep37/40 it25/205 lr=1.28e-05 loss=0.3972
+  ep37/40 it50/205 lr=1.25e-05 loss=0.4014
+  ep37/40 it75/205 lr=1.21e-05 loss=0.4026
+  ep37/40 it100/205 lr=1.17e-05 loss=0.3972
+  ep37/40 it125/205 lr=1.14e-05 loss=0.3987
+  ep37/40 it150/205 lr=1.10e-05 loss=0.4007
+  ep37/40 it175/205 lr=1.06e-05 loss=0.4024
+  ep37/40 it200/205 lr=1.03e-05 loss=0.4029
+[epoch 37] train_loss=0.4047 time=23.4s
+[val] IoU=63.67 F1=77.81 P=76.17 R=79.51 BF=86.12 time=1.2s
+  ep38/40 it25/205 lr=9.82e-06 loss=0.4150
+  ep38/40 it50/205 lr=9.44e-06 loss=0.4148
+  ep38/40 it75/205 lr=9.07e-06 loss=0.4088
+  ep38/40 it100/205 lr=8.69e-06 loss=0.4062
+  ep38/40 it125/205 lr=8.31e-06 loss=0.4042
+  ep38/40 it150/205 lr=7.93e-06 loss=0.4075
+  ep38/40 it175/205 lr=7.54e-06 loss=0.4053
+  ep38/40 it200/205 lr=7.16e-06 loss=0.4068
+[epoch 38] train_loss=0.4068 time=23.0s
+[val] IoU=63.73 F1=77.84 P=77.26 R=78.43 BF=86.23 time=1.2s
+  ep39/40 it25/205 lr=6.69e-06 loss=0.4106
+  ep39/40 it50/205 lr=6.30e-06 loss=0.4033
+  ep39/40 it75/205 lr=5.91e-06 loss=0.4032
+  ep39/40 it100/205 lr=5.51e-06 loss=0.4028
+  ep39/40 it125/205 lr=5.11e-06 loss=0.4027
+  ep39/40 it150/205 lr=4.71e-06 loss=0.4019
+  ep39/40 it175/205 lr=4.30e-06 loss=0.4036
+  ep39/40 it200/205 lr=3.89e-06 loss=0.4010
+[epoch 39] train_loss=0.3995 time=23.1s
+[val] IoU=63.28 F1=77.51 P=76.29 R=78.77 BF=86.13 time=1.2s
+  ep40/40 it25/205 lr=3.38e-06 loss=0.4028
+  ep40/40 it50/205 lr=2.96e-06 loss=0.4019
+  ep40/40 it75/205 lr=2.53e-06 loss=0.4014
+  ep40/40 it100/205 lr=2.09e-06 loss=0.3987
+  ep40/40 it125/205 lr=1.64e-06 loss=0.4011
+  ep40/40 it150/205 lr=1.18e-06 loss=0.3992
+  ep40/40 it175/205 lr=6.92e-07 loss=0.3992
+  ep40/40 it200/205 lr=1.58e-07 loss=0.3993
+[epoch 40] train_loss=0.3996 time=22.8s
+[val] IoU=63.46 F1=77.65 P=77.46 R=77.84 BF=86.08 time=1.2s
+[done] unet_resnet34 total 17.2 min, best val IoU=64.21
+==========================================
+  Training DeepLabV3+ (ResNet-50), epochs=40
+==========================================
+[cfg] {
+  "dataset": {
+    "root": "datasets/mass_buildings",
+    "crop_size": 320,
+    "samples_per_image": 12,
+    "valid_pixel_thresh": 0.5
+  },
+  "train": {
+    "epochs": 40,
+    "batch_size": 8,
+    "num_workers": 2,
+    "warmup_epochs": 2,
+    "optimizer": "adamw",
+    "weight_decay": 0.0001,
+    "lr_schedule": "poly",
+    "poly_power": 0.9,
+    "amp": true,
+    "grad_clip": 1.0,
+    "log_every": 25,
+    "val_every": 1,
+    "save_best": "iou",
+    "lr": 0.0001
+  },
+  "loss": {
+    "bce_weight": 1.0,
+    "dice_weight": 1.0
+  },
+  "eval": {
+    "crop": 320,
+    "stride": 288,
+    "threshold": 0.5,
+    "boundary_dilate_px": 2
+  },
+  "seed": 42,
+  "output_dir": "outputs",
+  "checkpoints_dir": "checkpoints",
+  "model": "deeplabv3p_resnet50"
+}
+[device] cuda | tag=deeplabv3p_resnet50
+[data] train pairs=137 samples/epoch=1644
+[model] deeplabv3p_resnet50 params=26.68M
+D:\Project\Ò£¸Ð\building_extraction\engine\train.py:105: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=cfg["train"]["amp"])
+D:\Project\Ò£¸Ð\building_extraction\engine\train.py:129: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=cfg["train"]["amp"]):
+  ep1/40 it25/205 lr=6.10e-06 loss=1.4383
+  ep1/40 it50/205 lr=1.22e-05 loss=1.4239
+  ep1/40 it75/205 lr=1.83e-05 loss=1.4076
+  ep1/40 it100/205 lr=2.44e-05 loss=1.3913
+  ep1/40 it125/205 lr=3.05e-05 loss=1.3757
+  ep1/40 it150/205 lr=3.66e-05 loss=1.3582
+  ep1/40 it175/205 lr=4.27e-05 loss=1.3390
+  ep1/40 it200/205 lr=4.88e-05 loss=1.3166
+[epoch 1] train_loss=1.3127 time=23.1s
+[val] IoU=37.65 F1=54.71 P=44.44 R=71.15 BF=53.85 time=1.4s
+  -> saved best (IoU=37.65)
+  ep2/40 it25/205 lr=5.61e-05 loss=1.1016
+  ep2/40 it50/205 lr=6.22e-05 loss=1.0631
+  ep2/40 it75/205 lr=6.83e-05 loss=1.0302
+  ep2/40 it100/205 lr=7.44e-05 loss=1.0025
+  ep2/40 it125/205 lr=8.05e-05 loss=0.9770
+  ep2/40 it150/205 lr=8.66e-05 loss=0.9557
+  ep2/40 it175/205 lr=9.27e-05 loss=0.9322
+  ep2/40 it200/205 lr=9.88e-05 loss=0.9115
+[epoch 2] train_loss=0.9087 time=23.3s
+[val] IoU=49.18 F1=65.94 P=69.11 R=63.05 BF=72.89 time=1.3s
+  -> saved best (IoU=49.18)
+  ep3/40 it25/205 lr=9.97e-05 loss=0.7507
+  ep3/40 it50/205 lr=9.94e-05 loss=0.7459
+  ep3/40 it75/205 lr=9.91e-05 loss=0.7317
+  ep3/40 it100/205 lr=9.89e-05 loss=0.7251
+  ep3/40 it125/205 lr=9.86e-05 loss=0.7180
+  ep3/40 it150/205 lr=9.83e-05 loss=0.7176
+  ep3/40 it175/205 lr=9.80e-05 loss=0.7148
+  ep3/40 it200/205 lr=9.77e-05 loss=0.7142
+[epoch 3] train_loss=0.7140 time=23.0s
+[val] IoU=52.36 F1=68.73 P=72.08 R=65.68 BF=76.35 time=1.3s
+  -> saved best (IoU=52.36)
+  ep4/40 it25/205 lr=9.74e-05 loss=0.6627
+  ep4/40 it50/205 lr=9.71e-05 loss=0.6742
+  ep4/40 it75/205 lr=9.68e-05 loss=0.6647
+  ep4/40 it100/205 lr=9.65e-05 loss=0.6640
+  ep4/40 it125/205 lr=9.62e-05 loss=0.6664
+  ep4/40 it150/205 lr=9.59e-05 loss=0.6578
+  ep4/40 it175/205 lr=9.56e-05 loss=0.6552
+  ep4/40 it200/205 lr=9.53e-05 loss=0.6528
+[epoch 4] train_loss=0.6527 time=23.1s
+[val] IoU=56.15 F1=71.92 P=68.00 R=76.31 BF=77.77 time=1.3s
+  -> saved best (IoU=56.15)
+  ep5/40 it25/205 lr=9.50e-05 loss=0.6395
+  ep5/40 it50/205 lr=9.47e-05 loss=0.6236
+  ep5/40 it75/205 lr=9.44e-05 loss=0.6303
+  ep5/40 it100/205 lr=9.41e-05 loss=0.6274
+  ep5/40 it125/205 lr=9.38e-05 loss=0.6289
+  ep5/40 it150/205 lr=9.35e-05 loss=0.6274
+  ep5/40 it175/205 lr=9.32e-05 loss=0.6247
+  ep5/40 it200/205 lr=9.29e-05 loss=0.6207
+[epoch 5] train_loss=0.6211 time=23.1s
+[val] IoU=58.19 F1=73.57 P=71.92 R=75.30 BF=80.09 time=1.3s
+  -> saved best (IoU=58.19)
+  ep6/40 it25/205 lr=9.26e-05 loss=0.6113
+  ep6/40 it50/205 lr=9.23e-05 loss=0.6120
+  ep6/40 it75/205 lr=9.20e-05 loss=0.6097
+  ep6/40 it100/205 lr=9.17e-05 loss=0.6163
+  ep6/40 it125/205 lr=9.14e-05 loss=0.6144
+  ep6/40 it150/205 lr=9.11e-05 loss=0.6126
+  ep6/40 it175/205 lr=9.08e-05 loss=0.6129
+  ep6/40 it200/205 lr=9.05e-05 loss=0.6112
+[epoch 6] train_loss=0.6113 time=23.3s
+[val] IoU=56.39 F1=72.11 P=74.85 R=69.57 BF=80.37 time=1.3s
+  ep7/40 it25/205 lr=9.02e-05 loss=0.5773
+  ep7/40 it50/205 lr=8.99e-05 loss=0.5694
+  ep7/40 it75/205 lr=8.96e-05 loss=0.5738
+  ep7/40 it100/205 lr=8.93e-05 loss=0.5742
+  ep7/40 it125/205 lr=8.90e-05 loss=0.5769
+  ep7/40 it150/205 lr=8.87e-05 loss=0.5798
+  ep7/40 it175/205 lr=8.84e-05 loss=0.5804
+  ep7/40 it200/205 lr=8.81e-05 loss=0.5766
+[epoch 7] train_loss=0.5765 time=24.4s
+[val] IoU=58.58 F1=73.88 P=75.23 R=72.58 BF=81.29 time=1.4s
+  -> saved best (IoU=58.58)
+  ep8/40 it25/205 lr=8.78e-05 loss=0.5734
+  ep8/40 it50/205 lr=8.75e-05 loss=0.5547
+  ep8/40 it75/205 lr=8.72e-05 loss=0.5512
+  ep8/40 it100/205 lr=8.69e-05 loss=0.5529
+  ep8/40 it125/205 lr=8.66e-05 loss=0.5571
+  ep8/40 it150/205 lr=8.63e-05 loss=0.5538
+  ep8/40 it175/205 lr=8.60e-05 loss=0.5540
+  ep8/40 it200/205 lr=8.57e-05 loss=0.5529
+[epoch 8] train_loss=0.5510 time=22.9s
+[val] IoU=57.67 F1=73.15 P=77.14 R=69.56 BF=81.76 time=1.3s
+  ep9/40 it25/205 lr=8.54e-05 loss=0.4996
+  ep9/40 it50/205 lr=8.51e-05 loss=0.5033
+  ep9/40 it75/205 lr=8.48e-05 loss=0.5079
+  ep9/40 it100/205 lr=8.45e-05 loss=0.5088
+  ep9/40 it125/205 lr=8.42e-05 loss=0.5086
+  ep9/40 it150/205 lr=8.39e-05 loss=0.5143
+  ep9/40 it175/205 lr=8.36e-05 loss=0.5188
+  ep9/40 it200/205 lr=8.33e-05 loss=0.5158
+[epoch 9] train_loss=0.5165 time=22.6s
+[val] IoU=59.04 F1=74.24 P=75.28 R=73.24 BF=81.85 time=1.3s
+  -> saved best (IoU=59.04)
+  ep10/40 it25/205 lr=8.30e-05 loss=0.4985
+  ep10/40 it50/205 lr=8.27e-05 loss=0.5023
+  ep10/40 it75/205 lr=8.24e-05 loss=0.5042
+  ep10/40 it100/205 lr=8.21e-05 loss=0.5009
+  ep10/40 it125/205 lr=8.18e-05 loss=0.5076
+  ep10/40 it150/205 lr=8.15e-05 loss=0.5051
+  ep10/40 it175/205 lr=8.12e-05 loss=0.5023
+  ep10/40 it200/205 lr=8.09e-05 loss=0.5033
+[epoch 10] train_loss=0.5040 time=22.6s
+[val] IoU=58.94 F1=74.17 P=75.28 R=73.10 BF=82.74 time=1.3s
+  ep11/40 it25/205 lr=8.06e-05 loss=0.4959
+  ep11/40 it50/205 lr=8.03e-05 loss=0.4973
+  ep11/40 it75/205 lr=8.00e-05 loss=0.4989
+  ep11/40 it100/205 lr=7.97e-05 loss=0.4941
+  ep11/40 it125/205 lr=7.94e-05 loss=0.4928
+  ep11/40 it150/205 lr=7.91e-05 loss=0.4943
+  ep11/40 it175/205 lr=7.88e-05 loss=0.4915
+  ep11/40 it200/205 lr=7.85e-05 loss=0.4917
+[epoch 11] train_loss=0.4916 time=22.4s
+[val] IoU=60.07 F1=75.05 P=74.33 R=75.79 BF=82.82 time=1.3s
+  -> saved best (IoU=60.07)
+  ep12/40 it25/205 lr=7.81e-05 loss=0.4672
+  ep12/40 it50/205 lr=7.78e-05 loss=0.4866
+  ep12/40 it75/205 lr=7.75e-05 loss=0.4865
+  ep12/40 it100/205 lr=7.72e-05 loss=0.4882
+  ep12/40 it125/205 lr=7.69e-05 loss=0.4842
+  ep12/40 it150/205 lr=7.66e-05 loss=0.4870
+  ep12/40 it175/205 lr=7.63e-05 loss=0.4859
+  ep12/40 it200/205 lr=7.60e-05 loss=0.4875
+[epoch 12] train_loss=0.4880 time=22.6s
+[val] IoU=60.74 F1=75.58 P=76.18 R=74.98 BF=83.58 time=1.4s
+  -> saved best (IoU=60.74)
+  ep13/40 it25/205 lr=7.57e-05 loss=0.5031
+  ep13/40 it50/205 lr=7.54e-05 loss=0.4946
+  ep13/40 it75/205 lr=7.51e-05 loss=0.4811
+  ep13/40 it100/205 lr=7.48e-05 loss=0.4825
+  ep13/40 it125/205 lr=7.45e-05 loss=0.4787
+  ep13/40 it150/205 lr=7.42e-05 loss=0.4776
+  ep13/40 it175/205 lr=7.39e-05 loss=0.4753
+  ep13/40 it200/205 lr=7.36e-05 loss=0.4742
+[epoch 13] train_loss=0.4749 time=22.4s
+[val] IoU=62.06 F1=76.59 P=76.10 R=77.08 BF=84.01 time=1.3s
+  -> saved best (IoU=62.06)
+  ep14/40 it25/205 lr=7.32e-05 loss=0.4723
+  ep14/40 it50/205 lr=7.29e-05 loss=0.4833
+  ep14/40 it75/205 lr=7.26e-05 loss=0.4736
+  ep14/40 it100/205 lr=7.23e-05 loss=0.4784
+  ep14/40 it125/205 lr=7.20e-05 loss=0.4773
+  ep14/40 it150/205 lr=7.17e-05 loss=0.4725
+  ep14/40 it175/205 lr=7.14e-05 loss=0.4739
+  ep14/40 it200/205 lr=7.11e-05 loss=0.4737
+[epoch 14] train_loss=0.4718 time=22.4s
+[val] IoU=61.97 F1=76.52 P=77.00 R=76.05 BF=83.65 time=1.3s
+  ep15/40 it25/205 lr=7.08e-05 loss=0.4590
+  ep15/40 it50/205 lr=7.05e-05 loss=0.4720
+  ep15/40 it75/205 lr=7.02e-05 loss=0.4596
+  ep15/40 it100/205 lr=6.99e-05 loss=0.4630
+  ep15/40 it125/205 lr=6.96e-05 loss=0.4624
+  ep15/40 it150/205 lr=6.93e-05 loss=0.4628
+  ep15/40 it175/205 lr=6.90e-05 loss=0.4649
+  ep15/40 it200/205 lr=6.87e-05 loss=0.4632
+[epoch 15] train_loss=0.4627 time=22.4s
+[val] IoU=61.44 F1=76.11 P=77.66 R=74.63 BF=83.77 time=1.3s
+  ep16/40 it25/205 lr=6.83e-05 loss=0.4572
+  ep16/40 it50/205 lr=6.80e-05 loss=0.4601
+  ep16/40 it75/205 lr=6.77e-05 loss=0.4597
+  ep16/40 it100/205 lr=6.74e-05 loss=0.4566
+  ep16/40 it125/205 lr=6.71e-05 loss=0.4526
+  ep16/40 it150/205 lr=6.68e-05 loss=0.4565
+  ep16/40 it175/205 lr=6.65e-05 loss=0.4538
+  ep16/40 it200/205 lr=6.62e-05 loss=0.4563
+[epoch 16] train_loss=0.4556 time=22.6s
+[val] IoU=61.93 F1=76.49 P=78.80 R=74.31 BF=83.95 time=1.4s
+  ep17/40 it25/205 lr=6.58e-05 loss=0.4723
+  ep17/40 it50/205 lr=6.55e-05 loss=0.4686
+  ep17/40 it75/205 lr=6.52e-05 loss=0.4642
+  ep17/40 it100/205 lr=6.49e-05 loss=0.4644
+  ep17/40 it125/205 lr=6.46e-05 loss=0.4577
+  ep17/40 it150/205 lr=6.43e-05 loss=0.4545
+  ep17/40 it175/205 lr=6.40e-05 loss=0.4546
+  ep17/40 it200/205 lr=6.37e-05 loss=0.4537
+[epoch 17] train_loss=0.4534 time=22.8s
+[val] IoU=62.00 F1=76.54 P=76.24 R=76.84 BF=84.35 time=1.3s
+  ep18/40 it25/205 lr=6.34e-05 loss=0.4228
+  ep18/40 it50/205 lr=6.30e-05 loss=0.4392
+  ep18/40 it75/205 lr=6.27e-05 loss=0.4423
+  ep18/40 it100/205 lr=6.24e-05 loss=0.4433
+  ep18/40 it125/205 lr=6.21e-05 loss=0.4497
+  ep18/40 it150/205 lr=6.18e-05 loss=0.4487
+  ep18/40 it175/205 lr=6.15e-05 loss=0.4471
+  ep18/40 it200/205 lr=6.12e-05 loss=0.4473
+[epoch 18] train_loss=0.4467 time=23.1s
+[val] IoU=62.25 F1=76.74 P=78.51 R=75.05 BF=84.75 time=1.4s
+  -> saved best (IoU=62.25)
+  ep19/40 it25/205 lr=6.09e-05 loss=0.4503
+  ep19/40 it50/205 lr=6.05e-05 loss=0.4402
+  ep19/40 it75/205 lr=6.02e-05 loss=0.4417
+  ep19/40 it100/205 lr=5.99e-05 loss=0.4423
+  ep19/40 it125/205 lr=5.96e-05 loss=0.4446
+  ep19/40 it150/205 lr=5.93e-05 loss=0.4449
+  ep19/40 it175/205 lr=5.90e-05 loss=0.4459
+  ep19/40 it200/205 lr=5.87e-05 loss=0.4465
+[epoch 19] train_loss=0.4460 time=23.2s
+[val] IoU=62.66 F1=77.04 P=78.04 R=76.07 BF=84.25 time=1.4s
+  -> saved best (IoU=62.66)
+  ep20/40 it25/205 lr=5.83e-05 loss=0.4374
+  ep20/40 it50/205 lr=5.80e-05 loss=0.4513
+  ep20/40 it75/205 lr=5.77e-05 loss=0.4507
+  ep20/40 it100/205 lr=5.74e-05 loss=0.4523
+  ep20/40 it125/205 lr=5.71e-05 loss=0.4513
+  ep20/40 it150/205 lr=5.68e-05 loss=0.4491
+  ep20/40 it175/205 lr=5.65e-05 loss=0.4469
+  ep20/40 it200/205 lr=5.62e-05 loss=0.4469
+[epoch 20] train_loss=0.4481 time=22.5s
+[val] IoU=62.82 F1=77.17 P=77.91 R=76.44 BF=84.57 time=1.3s
+  -> saved best (IoU=62.82)
+  ep21/40 it25/205 lr=5.58e-05 loss=0.4528
+  ep21/40 it50/205 lr=5.55e-05 loss=0.4468
+  ep21/40 it75/205 lr=5.52e-05 loss=0.4424
+  ep21/40 it100/205 lr=5.49e-05 loss=0.4383
+  ep21/40 it125/205 lr=5.46e-05 loss=0.4369
+  ep21/40 it150/205 lr=5.43e-05 loss=0.4378
+  ep21/40 it175/205 lr=5.40e-05 loss=0.4352
+  ep21/40 it200/205 lr=5.37e-05 loss=0.4345
+[epoch 21] train_loss=0.4345 time=22.6s
+[val] IoU=61.79 F1=76.38 P=78.74 R=74.16 BF=84.34 time=1.3s
+  ep22/40 it25/205 lr=5.33e-05 loss=0.4241
+  ep22/40 it50/205 lr=5.30e-05 loss=0.4420
+  ep22/40 it75/205 lr=5.27e-05 loss=0.4476
+  ep22/40 it100/205 lr=5.24e-05 loss=0.4461
+  ep22/40 it125/205 lr=5.21e-05 loss=0.4403
+  ep22/40 it150/205 lr=5.17e-05 loss=0.4372
+  ep22/40 it175/205 lr=5.14e-05 loss=0.4432
+  ep22/40 it200/205 lr=5.11e-05 loss=0.4417
+[epoch 22] train_loss=0.4415 time=22.7s
+[val] IoU=60.03 F1=75.03 P=76.78 R=73.35 BF=84.58 time=1.4s
+  ep23/40 it25/205 lr=5.07e-05 loss=0.4446
+  ep23/40 it50/205 lr=5.04e-05 loss=0.4398
+  ep23/40 it75/205 lr=5.01e-05 loss=0.4243
+  ep23/40 it100/205 lr=4.98e-05 loss=0.4219
+  ep23/40 it125/205 lr=4.95e-05 loss=0.4243
+  ep23/40 it150/205 lr=4.92e-05 loss=0.4242
+  ep23/40 it175/205 lr=4.89e-05 loss=0.4253
+  ep23/40 it200/205 lr=4.86e-05 loss=0.4282
+[epoch 23] train_loss=0.4268 time=22.4s
+[val] IoU=61.86 F1=76.44 P=75.68 R=77.22 BF=84.94 time=1.4s
+  ep24/40 it25/205 lr=4.82e-05 loss=0.4174
+  ep24/40 it50/205 lr=4.79e-05 loss=0.4382
+  ep24/40 it75/205 lr=4.76e-05 loss=0.4327
+  ep24/40 it100/205 lr=4.72e-05 loss=0.4283
+  ep24/40 it125/205 lr=4.69e-05 loss=0.4240
+  ep24/40 it150/205 lr=4.66e-05 loss=0.4266
+  ep24/40 it175/205 lr=4.63e-05 loss=0.4258
+  ep24/40 it200/205 lr=4.60e-05 loss=0.4257
+[epoch 24] train_loss=0.4268 time=22.6s
+[val] IoU=61.47 F1=76.14 P=77.44 R=74.87 BF=84.93 time=1.4s
+  ep25/40 it25/205 lr=4.56e-05 loss=0.4035
+  ep25/40 it50/205 lr=4.53e-05 loss=0.4130
+  ep25/40 it75/205 lr=4.50e-05 loss=0.4247
+  ep25/40 it100/205 lr=4.47e-05 loss=0.4248
+  ep25/40 it125/205 lr=4.43e-05 loss=0.4238
+  ep25/40 it150/205 lr=4.40e-05 loss=0.4240
+  ep25/40 it175/205 lr=4.37e-05 loss=0.4262
+  ep25/40 it200/205 lr=4.34e-05 loss=0.4255
+[epoch 25] train_loss=0.4249 time=22.4s
+[val] IoU=62.63 F1=77.02 P=76.83 R=77.21 BF=85.04 time=1.3s
+  ep26/40 it25/205 lr=4.30e-05 loss=0.4195
+  ep26/40 it50/205 lr=4.27e-05 loss=0.4171
+  ep26/40 it75/205 lr=4.24e-05 loss=0.4207
+  ep26/40 it100/205 lr=4.21e-05 loss=0.4220
+  ep26/40 it125/205 lr=4.17e-05 loss=0.4255
+  ep26/40 it150/205 lr=4.14e-05 loss=0.4241
+  ep26/40 it175/205 lr=4.11e-05 loss=0.4230
+  ep26/40 it200/205 lr=4.08e-05 loss=0.4254
+[epoch 26] train_loss=0.4251 time=22.6s
+[val] IoU=62.35 F1=76.81 P=76.72 R=76.90 BF=85.03 time=1.3s
+  ep27/40 it25/205 lr=4.04e-05 loss=0.4066
+  ep27/40 it50/205 lr=4.01e-05 loss=0.4008
+  ep27/40 it75/205 lr=3.98e-05 loss=0.4018
+  ep27/40 it100/205 lr=3.94e-05 loss=0.4105
+  ep27/40 it125/205 lr=3.91e-05 loss=0.4069
+  ep27/40 it150/205 lr=3.88e-05 loss=0.4106
+  ep27/40 it175/205 lr=3.85e-05 loss=0.4129
+  ep27/40 it200/205 lr=3.82e-05 loss=0.4137
+[epoch 27] train_loss=0.4136 time=22.6s
+[val] IoU=61.75 F1=76.35 P=78.46 R=74.35 BF=85.11 time=1.4s
+  ep28/40 it25/205 lr=3.78e-05 loss=0.4485
+  ep28/40 it50/205 lr=3.75e-05 loss=0.4354
+  ep28/40 it75/205 lr=3.71e-05 loss=0.4313
+  ep28/40 it100/205 lr=3.68e-05 loss=0.4387
+  ep28/40 it125/205 lr=3.65e-05 loss=0.4358
+  ep28/40 it150/205 lr=3.62e-05 loss=0.4352
+  ep28/40 it175/205 lr=3.58e-05 loss=0.4360
+  ep28/40 it200/205 lr=3.55e-05 loss=0.4330
+[epoch 28] train_loss=0.4324 time=22.6s
+[val] IoU=62.32 F1=76.79 P=77.50 R=76.09 BF=85.13 time=1.3s
+  ep29/40 it25/205 lr=3.51e-05 loss=0.4140
+  ep29/40 it50/205 lr=3.48e-05 loss=0.4161
+  ep29/40 it75/205 lr=3.45e-05 loss=0.4097
+  ep29/40 it100/205 lr=3.42e-05 loss=0.4143
+  ep29/40 it125/205 lr=3.38e-05 loss=0.4189
+  ep29/40 it150/205 lr=3.35e-05 loss=0.4209
+  ep29/40 it175/205 lr=3.32e-05 loss=0.4248
+  ep29/40 it200/205 lr=3.28e-05 loss=0.4237
+[epoch 29] train_loss=0.4226 time=22.5s
+[val] IoU=62.16 F1=76.67 P=76.01 R=77.33 BF=85.25 time=1.3s
+  ep30/40 it25/205 lr=3.25e-05 loss=0.3849
+  ep30/40 it50/205 lr=3.21e-05 loss=0.4039
+  ep30/40 it75/205 lr=3.18e-05 loss=0.3982
+  ep30/40 it100/205 lr=3.15e-05 loss=0.4044
+  ep30/40 it125/205 lr=3.11e-05 loss=0.4066
+  ep30/40 it150/205 lr=3.08e-05 loss=0.4081
+  ep30/40 it175/205 lr=3.05e-05 loss=0.4076
+  ep30/40 it200/205 lr=3.02e-05 loss=0.4064
+[epoch 30] train_loss=0.4079 time=23.6s
+[val] IoU=61.80 F1=76.39 P=78.92 R=74.01 BF=85.20 time=1.5s
+  ep31/40 it25/205 lr=2.98e-05 loss=0.4055
+  ep31/40 it50/205 lr=2.94e-05 loss=0.4292
+  ep31/40 it75/205 lr=2.91e-05 loss=0.4238
+  ep31/40 it100/205 lr=2.88e-05 loss=0.4283
+  ep31/40 it125/205 lr=2.84e-05 loss=0.4291
+  ep31/40 it150/205 lr=2.81e-05 loss=0.4273
+  ep31/40 it175/205 lr=2.78e-05 loss=0.4288
+  ep31/40 it200/205 lr=2.74e-05 loss=0.4258
+[epoch 31] train_loss=0.4247 time=23.2s
+[val] IoU=63.16 F1=77.42 P=77.66 R=77.18 BF=85.33 time=1.4s
+  -> saved best (IoU=63.16)
+  ep32/40 it25/205 lr=2.70e-05 loss=0.4106
+  ep32/40 it50/205 lr=2.67e-05 loss=0.4149
+  ep32/40 it75/205 lr=2.64e-05 loss=0.4188
+  ep32/40 it100/205 lr=2.60e-05 loss=0.4191
+  ep32/40 it125/205 lr=2.57e-05 loss=0.4190
+  ep32/40 it150/205 lr=2.54e-05 loss=0.4159
+  ep32/40 it175/205 lr=2.50e-05 loss=0.4191
+  ep32/40 it200/205 lr=2.47e-05 loss=0.4158
+[epoch 32] train_loss=0.4158 time=23.0s
+[val] IoU=63.55 F1=77.71 P=77.88 R=77.55 BF=85.22 time=1.3s
+  -> saved best (IoU=63.55)
+  ep33/40 it25/205 lr=2.43e-05 loss=0.4192
+  ep33/40 it50/205 lr=2.39e-05 loss=0.4162
+  ep33/40 it75/205 lr=2.36e-05 loss=0.4157
+  ep33/40 it100/205 lr=2.33e-05 loss=0.4117
+  ep33/40 it125/205 lr=2.29e-05 loss=0.4069
+  ep33/40 it150/205 lr=2.26e-05 loss=0.4069
+  ep33/40 it175/205 lr=2.22e-05 loss=0.4064
+  ep33/40 it200/205 lr=2.19e-05 loss=0.4077
+[epoch 33] train_loss=0.4078 time=23.0s
+[val] IoU=62.94 F1=77.26 P=78.98 R=75.60 BF=85.52 time=1.3s
+  ep34/40 it25/205 lr=2.15e-05 loss=0.4033
+  ep34/40 it50/205 lr=2.11e-05 loss=0.4000
+  ep34/40 it75/205 lr=2.08e-05 loss=0.4082
+  ep34/40 it100/205 lr=2.05e-05 loss=0.4089
+  ep34/40 it125/205 lr=2.01e-05 loss=0.4146
+  ep34/40 it150/205 lr=1.98e-05 loss=0.4200
+  ep34/40 it175/205 lr=1.94e-05 loss=0.4196
+  ep34/40 it200/205 lr=1.91e-05 loss=0.4178
+[epoch 34] train_loss=0.4203 time=23.2s
+[val] IoU=61.63 F1=76.26 P=78.71 R=73.96 BF=85.34 time=1.6s
+  ep35/40 it25/205 lr=1.87e-05 loss=0.4097
+  ep35/40 it50/205 lr=1.83e-05 loss=0.4150
+  ep35/40 it75/205 lr=1.80e-05 loss=0.4172
+  ep35/40 it100/205 lr=1.76e-05 loss=0.4150
+  ep35/40 it125/205 lr=1.73e-05 loss=0.4129
+  ep35/40 it150/205 lr=1.69e-05 loss=0.4092
+  ep35/40 it175/205 lr=1.66e-05 loss=0.4100
+  ep35/40 it200/205 lr=1.62e-05 loss=0.4124
+[epoch 35] train_loss=0.4128 time=22.8s
+[val] IoU=61.47 F1=76.14 P=78.84 R=73.61 BF=85.32 time=1.3s
+  ep36/40 it25/205 lr=1.58e-05 loss=0.3947
+  ep36/40 it50/205 lr=1.54e-05 loss=0.4012
+  ep36/40 it75/205 lr=1.51e-05 loss=0.4028
+  ep36/40 it100/205 lr=1.47e-05 loss=0.4099
+  ep36/40 it125/205 lr=1.44e-05 loss=0.4137
+  ep36/40 it150/205 lr=1.40e-05 loss=0.4128
+  ep36/40 it175/205 lr=1.36e-05 loss=0.4128
+  ep36/40 it200/205 lr=1.33e-05 loss=0.4150
+[epoch 36] train_loss=0.4141 time=23.0s
+[val] IoU=62.92 F1=77.24 P=77.70 R=76.80 BF=85.37 time=1.3s
+  ep37/40 it25/205 lr=1.28e-05 loss=0.4285
+  ep37/40 it50/205 lr=1.25e-05 loss=0.4220
+  ep37/40 it75/205 lr=1.21e-05 loss=0.4177
+  ep37/40 it100/205 lr=1.17e-05 loss=0.4123
+  ep37/40 it125/205 lr=1.14e-05 loss=0.4096
+  ep37/40 it150/205 lr=1.10e-05 loss=0.4057
+  ep37/40 it175/205 lr=1.06e-05 loss=0.4049
+  ep37/40 it200/205 lr=1.03e-05 loss=0.4029
+[epoch 37] train_loss=0.4034 time=23.1s
+[val] IoU=62.54 F1=76.96 P=78.44 R=75.53 BF=85.50 time=1.4s
+  ep38/40 it25/205 lr=9.82e-06 loss=0.4375
+  ep38/40 it50/205 lr=9.44e-06 loss=0.4177
+  ep38/40 it75/205 lr=9.07e-06 loss=0.4151
+  ep38/40 it100/205 lr=8.69e-06 loss=0.4132
+  ep38/40 it125/205 lr=8.31e-06 loss=0.4105
+  ep38/40 it150/205 lr=7.93e-06 loss=0.4106
+  ep38/40 it175/205 lr=7.54e-06 loss=0.4111
+  ep38/40 it200/205 lr=7.16e-06 loss=0.4070
+[epoch 38] train_loss=0.4057 time=23.0s
+[val] IoU=62.74 F1=77.11 P=78.83 R=75.46 BF=85.70 time=1.3s
+  ep39/40 it25/205 lr=6.69e-06 loss=0.4083
+  ep39/40 it50/205 lr=6.30e-06 loss=0.4147
+  ep39/40 it75/205 lr=5.91e-06 loss=0.4121
+  ep39/40 it100/205 lr=5.51e-06 loss=0.4043
+  ep39/40 it125/205 lr=5.11e-06 loss=0.4067
+  ep39/40 it150/205 lr=4.71e-06 loss=0.4062
+  ep39/40 it175/205 lr=4.30e-06 loss=0.4049
+  ep39/40 it200/205 lr=3.89e-06 loss=0.4034
+[epoch 39] train_loss=0.4038 time=23.0s
+[val] IoU=62.58 F1=76.98 P=78.34 R=75.66 BF=85.52 time=1.4s
+  ep40/40 it25/205 lr=3.38e-06 loss=0.4196
+  ep40/40 it50/205 lr=2.96e-06 loss=0.4128
+  ep40/40 it75/205 lr=2.53e-06 loss=0.4158
+  ep40/40 it100/205 lr=2.09e-06 loss=0.4116
+  ep40/40 it125/205 lr=1.64e-06 loss=0.4093
+  ep40/40 it150/205 lr=1.18e-06 loss=0.4084
+  ep40/40 it175/205 lr=6.92e-07 loss=0.4057
+  ep40/40 it200/205 lr=1.58e-07 loss=0.4028
+[epoch 40] train_loss=0.4033 time=22.9s
+[val] IoU=62.92 F1=77.24 P=78.25 R=76.26 BF=85.69 time=1.3s
+[done] deeplabv3p_resnet50 total 16.2 min, best val IoU=63.55
+==========================================
+  Training SegFormer-B2, epochs=40
+==========================================
+[cfg] {
+  "dataset": {
+    "root": "datasets/mass_buildings",
+    "crop_size": 320,
+    "samples_per_image": 12,
+    "valid_pixel_thresh": 0.5
+  },
+  "train": {
+    "epochs": 40,
+    "batch_size": 8,
+    "num_workers": 2,
+    "warmup_epochs": 2,
+    "optimizer": "adamw",
+    "weight_decay": 0.0001,
+    "lr_schedule": "poly",
+    "poly_power": 0.9,
+    "amp": true,
+    "grad_clip": 1.0,
+    "log_every": 25,
+    "val_every": 1,
+    "save_best": "iou",
+    "lr": 6e-05
+  },
+  "loss": {
+    "bce_weight": 1.0,
+    "dice_weight": 1.0
+  },
+  "eval": {
+    "crop": 320,
+    "stride": 288,
+    "threshold": 0.5,
+    "boundary_dilate_px": 2
+  },
+  "seed": 42,
+  "output_dir": "outputs",
+  "checkpoints_dir": "checkpoints",
+  "model": "segformer_b2"
+}
+[device] cuda | tag=segformer_b2
+[data] train pairs=137 samples/epoch=1644
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `1000`.
+Loading weights:   0%|          | 0/364 [00:00<?, ?it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 364/364 [00:00<00:00, 60649.37it/s]
+[transformers] [1mSegformerForSemanticSegmentation LOAD REPORT[0m from: nvidia/mit-b2
+Key                                                     | Status     | 
+--------------------------------------------------------+------------+-
+classifier.bias                                         | UNEXPECTED | 
+classifier.weight                                       | UNEXPECTED | 
+decode_head.linear_projections.{0, 1, 2, 3}.proj.bias   | MISSING    | 
+decode_head.batch_norm.weight                           | MISSING    | 
+decode_head.classifier.weight                           | MISSING    | 
+decode_head.classifier.bias                             | MISSING    | 
+decode_head.batch_norm.bias                             | MISSING    | 
+decode_head.batch_norm.running_mean                     | MISSING    | 
+decode_head.batch_norm.running_var                      | MISSING    | 
+decode_head.linear_projections.{0, 1, 2, 3}.proj.weight | MISSING    | 
+decode_head.batch_norm.num_batches_tracked              | MISSING    | 
+decode_head.linear_fuse.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[model] segformer_b2 params=27.35M
+D:\Project\Ò£¸Ð\building_extraction\engine\train.py:105: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=cfg["train"]["amp"])
+D:\Project\Ò£¸Ð\building_extraction\engine\train.py:129: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=cfg["train"]["amp"]):
+  ep1/40 it25/205 lr=3.66e-06 loss=1.4305
+  ep1/40 it50/205 lr=7.32e-06 loss=1.4081
+  ep1/40 it75/205 lr=1.10e-05 loss=1.3809
+  ep1/40 it100/205 lr=1.46e-05 loss=1.3539
+  ep1/40 it125/205 lr=1.83e-05 loss=1.3205
+  ep1/40 it150/205 lr=2.20e-05 loss=1.2752
+  ep1/40 it175/205 lr=2.56e-05 loss=1.2337
+  ep1/40 it200/205 lr=2.93e-05 loss=1.1907
+[epoch 1] train_loss=1.1814 time=46.6s
+[val] IoU=50.32 F1=66.95 P=63.17 R=71.21 BF=71.07 time=2.3s
+  -> saved best (IoU=50.32)
+  ep2/40 it25/205 lr=3.37e-05 loss=0.8148
+  ep2/40 it50/205 lr=3.73e-05 loss=0.8017
+  ep2/40 it75/205 lr=4.10e-05 loss=0.7753
+  ep2/40 it100/205 lr=4.46e-05 loss=0.7467
+  ep2/40 it125/205 lr=4.83e-05 loss=0.7379
+  ep2/40 it150/205 lr=5.20e-05 loss=0.7260
+  ep2/40 it175/205 lr=5.56e-05 loss=0.7177
+  ep2/40 it200/205 lr=5.93e-05 loss=0.7076
+[epoch 2] train_loss=0.7059 time=46.9s
+[val] IoU=56.17 F1=71.94 P=74.27 R=69.74 BF=78.92 time=2.3s
+  -> saved best (IoU=56.17)
+  ep3/40 it25/205 lr=5.98e-05 loss=0.5951
+  ep3/40 it50/205 lr=5.97e-05 loss=0.6003
+  ep3/40 it75/205 lr=5.95e-05 loss=0.6053
+  ep3/40 it100/205 lr=5.93e-05 loss=0.6070
+  ep3/40 it125/205 lr=5.91e-05 loss=0.6032
+  ep3/40 it150/205 lr=5.90e-05 loss=0.6087
+  ep3/40 it175/205 lr=5.88e-05 loss=0.6025
+  ep3/40 it200/205 lr=5.86e-05 loss=0.6004
+[epoch 3] train_loss=0.5994 time=47.1s
+[val] IoU=58.50 F1=73.82 P=75.60 R=72.12 BF=80.78 time=2.3s
+  -> saved best (IoU=58.50)
+  ep4/40 it25/205 lr=5.84e-05 loss=0.5932
+  ep4/40 it50/205 lr=5.82e-05 loss=0.5835
+  ep4/40 it75/205 lr=5.81e-05 loss=0.5704
+  ep4/40 it100/205 lr=5.79e-05 loss=0.5718
+  ep4/40 it125/205 lr=5.77e-05 loss=0.5699
+  ep4/40 it150/205 lr=5.75e-05 loss=0.5693
+  ep4/40 it175/205 lr=5.74e-05 loss=0.5640
+  ep4/40 it200/205 lr=5.72e-05 loss=0.5593
+[epoch 4] train_loss=0.5576 time=47.7s
+[val] IoU=59.50 F1=74.61 P=77.24 R=72.14 BF=82.67 time=2.2s
+  -> saved best (IoU=59.50)
+  ep5/40 it25/205 lr=5.70e-05 loss=0.5038
+  ep5/40 it50/205 lr=5.68e-05 loss=0.5106
+  ep5/40 it75/205 lr=5.66e-05 loss=0.5042
+  ep5/40 it100/205 lr=5.65e-05 loss=0.5098
+  ep5/40 it125/205 lr=5.63e-05 loss=0.5089
+  ep5/40 it150/205 lr=5.61e-05 loss=0.5082
+  ep5/40 it175/205 lr=5.59e-05 loss=0.5062
+  ep5/40 it200/205 lr=5.58e-05 loss=0.5044
+[epoch 5] train_loss=0.5050 time=46.5s
+[val] IoU=55.61 F1=71.47 P=84.20 R=62.09 BF=79.87 time=2.3s
+  ep6/40 it25/205 lr=5.56e-05 loss=0.4865
+  ep6/40 it50/205 lr=5.54e-05 loss=0.4922
+  ep6/40 it75/205 lr=5.52e-05 loss=0.4870
+  ep6/40 it100/205 lr=5.50e-05 loss=0.4859
+  ep6/40 it125/205 lr=5.49e-05 loss=0.4823
+  ep6/40 it150/205 lr=5.47e-05 loss=0.4800
+  ep6/40 it175/205 lr=5.45e-05 loss=0.4795
+  ep6/40 it200/205 lr=5.43e-05 loss=0.4779
+[epoch 6] train_loss=0.4770 time=47.3s
+[val] IoU=60.52 F1=75.40 P=76.61 R=74.24 BF=82.93 time=2.3s
+  -> saved best (IoU=60.52)
+  ep7/40 it25/205 lr=5.41e-05 loss=0.4953
+  ep7/40 it50/205 lr=5.39e-05 loss=0.4650
+  ep7/40 it75/205 lr=5.38e-05 loss=0.4577
+  ep7/40 it100/205 lr=5.36e-05 loss=0.4564
+  ep7/40 it125/205 lr=5.34e-05 loss=0.4592
+  ep7/40 it150/205 lr=5.32e-05 loss=0.4592
+  ep7/40 it175/205 lr=5.31e-05 loss=0.4567
+  ep7/40 it200/205 lr=5.29e-05 loss=0.4555
+[epoch 7] train_loss=0.4558 time=46.7s
+[val] IoU=58.96 F1=74.18 P=73.92 R=74.44 BF=83.20 time=2.3s
+  ep8/40 it25/205 lr=5.27e-05 loss=0.4511
+  ep8/40 it50/205 lr=5.25e-05 loss=0.4441
+  ep8/40 it75/205 lr=5.23e-05 loss=0.4497
+  ep8/40 it100/205 lr=5.21e-05 loss=0.4504
+  ep8/40 it125/205 lr=5.20e-05 loss=0.4492
+  ep8/40 it150/205 lr=5.18e-05 loss=0.4452
+  ep8/40 it175/205 lr=5.16e-05 loss=0.4472
+  ep8/40 it200/205 lr=5.14e-05 loss=0.4438
+[epoch 8] train_loss=0.4432 time=47.5s
+[val] IoU=62.40 F1=76.84 P=78.97 R=74.83 BF=84.11 time=2.3s
+  -> saved best (IoU=62.40)
+  ep9/40 it25/205 lr=5.12e-05 loss=0.4683
+  ep9/40 it50/205 lr=5.11e-05 loss=0.4494
+  ep9/40 it75/205 lr=5.09e-05 loss=0.4498
+  ep9/40 it100/205 lr=5.07e-05 loss=0.4463
+  ep9/40 it125/205 lr=5.05e-05 loss=0.4473
+  ep9/40 it150/205 lr=5.04e-05 loss=0.4418
+  ep9/40 it175/205 lr=5.02e-05 loss=0.4437
+  ep9/40 it200/205 lr=5.00e-05 loss=0.4434
+[epoch 9] train_loss=0.4418 time=46.8s
+[val] IoU=60.65 F1=75.50 P=77.50 R=73.61 BF=84.72 time=2.3s
+  ep10/40 it25/205 lr=4.98e-05 loss=0.4426
+  ep10/40 it50/205 lr=4.96e-05 loss=0.4338
+  ep10/40 it75/205 lr=4.94e-05 loss=0.4409
+  ep10/40 it100/205 lr=4.93e-05 loss=0.4392
+  ep10/40 it125/205 lr=4.91e-05 loss=0.4378
+  ep10/40 it150/205 lr=4.89e-05 loss=0.4366
+  ep10/40 it175/205 lr=4.87e-05 loss=0.4369
+  ep10/40 it200/205 lr=4.85e-05 loss=0.4373
+[epoch 10] train_loss=0.4374 time=47.2s
+[val] IoU=61.21 F1=75.94 P=81.85 R=70.82 BF=84.24 time=2.3s
+  ep11/40 it25/205 lr=4.83e-05 loss=0.4434
+  ep11/40 it50/205 lr=4.82e-05 loss=0.4305
+  ep11/40 it75/205 lr=4.80e-05 loss=0.4281
+  ep11/40 it100/205 lr=4.78e-05 loss=0.4251
+  ep11/40 it125/205 lr=4.76e-05 loss=0.4230
+  ep11/40 it150/205 lr=4.74e-05 loss=0.4202
+  ep11/40 it175/205 lr=4.73e-05 loss=0.4180
+  ep11/40 it200/205 lr=4.71e-05 loss=0.4173
+[epoch 11] train_loss=0.4178 time=46.7s
+[val] IoU=60.11 F1=75.09 P=81.28 R=69.77 BF=84.54 time=2.3s
+  ep12/40 it25/205 lr=4.69e-05 loss=0.4282
+  ep12/40 it50/205 lr=4.67e-05 loss=0.4266
+  ep12/40 it75/205 lr=4.65e-05 loss=0.4245
+  ep12/40 it100/205 lr=4.63e-05 loss=0.4232
+  ep12/40 it125/205 lr=4.62e-05 loss=0.4184
+  ep12/40 it150/205 lr=4.60e-05 loss=0.4215
+  ep12/40 it175/205 lr=4.58e-05 loss=0.4235
+  ep12/40 it200/205 lr=4.56e-05 loss=0.4214
+[epoch 12] train_loss=0.4223 time=46.6s
+[val] IoU=62.83 F1=77.17 P=76.42 R=77.94 BF=85.08 time=2.3s
+  -> saved best (IoU=62.83)
+  ep13/40 it25/205 lr=4.54e-05 loss=0.4280
+  ep13/40 it50/205 lr=4.52e-05 loss=0.4374
+  ep13/40 it75/205 lr=4.51e-05 loss=0.4309
+  ep13/40 it100/205 lr=4.49e-05 loss=0.4220
+  ep13/40 it125/205 lr=4.47e-05 loss=0.4196
+  ep13/40 it150/205 lr=4.45e-05 loss=0.4195
+  ep13/40 it175/205 lr=4.43e-05 loss=0.4174
+  ep13/40 it200/205 lr=4.42e-05 loss=0.4208
+[epoch 13] train_loss=0.4199 time=46.9s
+[val] IoU=62.86 F1=77.19 P=78.90 R=75.56 BF=85.53 time=2.5s
+  -> saved best (IoU=62.86)
+  ep14/40 it25/205 lr=4.39e-05 loss=0.4225
+  ep14/40 it50/205 lr=4.38e-05 loss=0.4274
+  ep14/40 it75/205 lr=4.36e-05 loss=0.4283
+  ep14/40 it100/205 lr=4.34e-05 loss=0.4314
+  ep14/40 it125/205 lr=4.32e-05 loss=0.4289
+  ep14/40 it150/205 lr=4.30e-05 loss=0.4251
+  ep14/40 it175/205 lr=4.29e-05 loss=0.4263
+  ep14/40 it200/205 lr=4.27e-05 loss=0.4249
+[epoch 14] train_loss=0.4241 time=46.6s
+[val] IoU=62.93 F1=77.25 P=78.63 R=75.92 BF=85.54 time=2.3s
+  -> saved best (IoU=62.93)
+  ep15/40 it25/205 lr=4.25e-05 loss=0.4397
+  ep15/40 it50/205 lr=4.23e-05 loss=0.4226
+  ep15/40 it75/205 lr=4.21e-05 loss=0.4151
+  ep15/40 it100/205 lr=4.19e-05 loss=0.4145
+  ep15/40 it125/205 lr=4.17e-05 loss=0.4108
+  ep15/40 it150/205 lr=4.16e-05 loss=0.4086
+  ep15/40 it175/205 lr=4.14e-05 loss=0.4057
+  ep15/40 it200/205 lr=4.12e-05 loss=0.4081
+[epoch 15] train_loss=0.4085 time=46.9s
+[val] IoU=63.48 F1=77.66 P=77.98 R=77.34 BF=85.43 time=2.3s
+  -> saved best (IoU=63.48)
+  ep16/40 it25/205 lr=4.10e-05 loss=0.4241
+  ep16/40 it50/205 lr=4.08e-05 loss=0.4232
+  ep16/40 it75/205 lr=4.06e-05 loss=0.4195
+  ep16/40 it100/205 lr=4.04e-05 loss=0.4121
+  ep16/40 it125/205 lr=4.03e-05 loss=0.4118
+  ep16/40 it150/205 lr=4.01e-05 loss=0.4158
+  ep16/40 it175/205 lr=3.99e-05 loss=0.4165
+  ep16/40 it200/205 lr=3.97e-05 loss=0.4141
+[epoch 16] train_loss=0.4136 time=46.6s
+[val] IoU=63.64 F1=77.78 P=78.10 R=77.47 BF=85.57 time=2.3s
+  -> saved best (IoU=63.64)
+  ep17/40 it25/205 lr=3.95e-05 loss=0.4247
+  ep17/40 it50/205 lr=3.93e-05 loss=0.4048
+  ep17/40 it75/205 lr=3.91e-05 loss=0.4080
+  ep17/40 it100/205 lr=3.90e-05 loss=0.4033
+  ep17/40 it125/205 lr=3.88e-05 loss=0.4029
+  ep17/40 it150/205 lr=3.86e-05 loss=0.4049
+  ep17/40 it175/205 lr=3.84e-05 loss=0.4069
+  ep17/40 it200/205 lr=3.82e-05 loss=0.4066
+[epoch 17] train_loss=0.4057 time=46.7s
+[val] IoU=62.81 F1=77.16 P=77.88 R=76.45 BF=85.49 time=2.2s
+  ep18/40 it25/205 lr=3.80e-05 loss=0.4016
+  ep18/40 it50/205 lr=3.78e-05 loss=0.3967
+  ep18/40 it75/205 lr=3.76e-05 loss=0.3969
+  ep18/40 it100/205 lr=3.75e-05 loss=0.4018
+  ep18/40 it125/205 lr=3.73e-05 loss=0.4039
+  ep18/40 it150/205 lr=3.71e-05 loss=0.4045
+  ep18/40 it175/205 lr=3.69e-05 loss=0.4063
+  ep18/40 it200/205 lr=3.67e-05 loss=0.4047
+[epoch 18] train_loss=0.4054 time=46.7s
+[val] IoU=63.58 F1=77.73 P=79.93 R=75.65 BF=85.85 time=2.2s
+  ep19/40 it25/205 lr=3.65e-05 loss=0.4030
+  ep19/40 it50/205 lr=3.63e-05 loss=0.4056
+  ep19/40 it75/205 lr=3.61e-05 loss=0.4049
+  ep19/40 it100/205 lr=3.60e-05 loss=0.4053
+  ep19/40 it125/205 lr=3.58e-05 loss=0.4082
+  ep19/40 it150/205 lr=3.56e-05 loss=0.4082
+  ep19/40 it175/205 lr=3.54e-05 loss=0.4092
+  ep19/40 it200/205 lr=3.52e-05 loss=0.4096
+[epoch 19] train_loss=0.4089 time=46.6s
+[val] IoU=64.23 F1=78.22 P=77.63 R=78.81 BF=85.78 time=2.3s
+  -> saved best (IoU=64.23)
+  ep20/40 it25/205 lr=3.50e-05 loss=0.4333
+  ep20/40 it50/205 lr=3.48e-05 loss=0.4296
+  ep20/40 it75/205 lr=3.46e-05 loss=0.4218
+  ep20/40 it100/205 lr=3.45e-05 loss=0.4126
+  ep20/40 it125/205 lr=3.43e-05 loss=0.4077
+  ep20/40 it150/205 lr=3.41e-05 loss=0.4034
+  ep20/40 it175/205 lr=3.39e-05 loss=0.4054
+  ep20/40 it200/205 lr=3.37e-05 loss=0.4068
+[epoch 20] train_loss=0.4075 time=46.7s
+[val] IoU=64.51 F1=78.42 P=79.46 R=77.41 BF=86.08 time=2.4s
+  -> saved best (IoU=64.51)
+  ep21/40 it25/205 lr=3.35e-05 loss=0.4012
+  ep21/40 it50/205 lr=3.33e-05 loss=0.3918
+  ep21/40 it75/205 lr=3.31e-05 loss=0.3954
+  ep21/40 it100/205 lr=3.29e-05 loss=0.3885
+  ep21/40 it125/205 lr=3.28e-05 loss=0.3890
+  ep21/40 it150/205 lr=3.26e-05 loss=0.3885
+  ep21/40 it175/205 lr=3.24e-05 loss=0.3902
+  ep21/40 it200/205 lr=3.22e-05 loss=0.3917
+[epoch 21] train_loss=0.3917 time=46.9s
+[val] IoU=63.45 F1=77.64 P=77.53 R=77.75 BF=85.96 time=2.3s
+  ep22/40 it25/205 lr=3.20e-05 loss=0.3939
+  ep22/40 it50/205 lr=3.18e-05 loss=0.3807
+  ep22/40 it75/205 lr=3.16e-05 loss=0.3858
+  ep22/40 it100/205 lr=3.14e-05 loss=0.3949
+  ep22/40 it125/205 lr=3.12e-05 loss=0.3991
+  ep22/40 it150/205 lr=3.10e-05 loss=0.4021
+  ep22/40 it175/205 lr=3.09e-05 loss=0.4036
+  ep22/40 it200/205 lr=3.07e-05 loss=0.4036
+[epoch 22] train_loss=0.4035 time=46.8s
+[val] IoU=64.27 F1=78.25 P=76.95 R=79.60 BF=85.97 time=2.3s
+  ep23/40 it25/205 lr=3.04e-05 loss=0.3910
+  ep23/40 it50/205 lr=3.03e-05 loss=0.3898
+  ep23/40 it75/205 lr=3.01e-05 loss=0.3952
+  ep23/40 it100/205 lr=2.99e-05 loss=0.3999
+  ep23/40 it125/205 lr=2.97e-05 loss=0.3966
+  ep23/40 it150/205 lr=2.95e-05 loss=0.3961
+  ep23/40 it175/205 lr=2.93e-05 loss=0.3972
+  ep23/40 it200/205 lr=2.91e-05 loss=0.3960
+[epoch 23] train_loss=0.3947 time=47.3s
+[val] IoU=64.24 F1=78.23 P=78.30 R=78.15 BF=86.26 time=2.3s
+  ep24/40 it25/205 lr=2.89e-05 loss=0.4064
+  ep24/40 it50/205 lr=2.87e-05 loss=0.4088
+  ep24/40 it75/205 lr=2.85e-05 loss=0.3972
+  ep24/40 it100/205 lr=2.83e-05 loss=0.3960
+  ep24/40 it125/205 lr=2.82e-05 loss=0.3949
+  ep24/40 it150/205 lr=2.80e-05 loss=0.3961
+  ep24/40 it175/205 lr=2.78e-05 loss=0.3959
+  ep24/40 it200/205 lr=2.76e-05 loss=0.3947
+[epoch 24] train_loss=0.3924 time=52.7s
+[val] IoU=64.14 F1=78.15 P=80.43 R=76.00 BF=85.93 time=2.7s
+  ep25/40 it25/205 lr=2.74e-05 loss=0.3882
+  ep25/40 it50/205 lr=2.72e-05 loss=0.4032
+  ep25/40 it75/205 lr=2.70e-05 loss=0.4007
+  ep25/40 it100/205 lr=2.68e-05 loss=0.4003
+  ep25/40 it125/205 lr=2.66e-05 loss=0.3952
+  ep25/40 it150/205 lr=2.64e-05 loss=0.3961
+  ep25/40 it175/205 lr=2.62e-05 loss=0.3950
+  ep25/40 it200/205 lr=2.60e-05 loss=0.3929
+[epoch 25] train_loss=0.3931 time=58.2s
+[val] IoU=64.87 F1=78.69 P=77.40 R=80.02 BF=86.24 time=2.7s
+  -> saved best (IoU=64.87)
+  ep26/40 it25/205 lr=2.58e-05 loss=0.3855
+  ep26/40 it50/205 lr=2.56e-05 loss=0.3819
+  ep26/40 it75/205 lr=2.54e-05 loss=0.3853
+  ep26/40 it100/205 lr=2.52e-05 loss=0.3929
+  ep26/40 it125/205 lr=2.50e-05 loss=0.3968
+  ep26/40 it150/205 lr=2.49e-05 loss=0.3919
+  ep26/40 it175/205 lr=2.47e-05 loss=0.3914
+  ep26/40 it200/205 lr=2.45e-05 loss=0.3889
+[epoch 26] train_loss=0.3893 time=58.2s
+[val] IoU=65.05 F1=78.83 P=78.64 R=79.01 BF=86.26 time=2.7s
+  -> saved best (IoU=65.05)
+  ep27/40 it25/205 lr=2.42e-05 loss=0.3841
+  ep27/40 it50/205 lr=2.41e-05 loss=0.3974
+  ep27/40 it75/205 lr=2.39e-05 loss=0.3992
+  ep27/40 it100/205 lr=2.37e-05 loss=0.3932
+  ep27/40 it125/205 lr=2.35e-05 loss=0.3955
+  ep27/40 it150/205 lr=2.33e-05 loss=0.3947
+  ep27/40 it175/205 lr=2.31e-05 loss=0.3945
+  ep27/40 it200/205 lr=2.29e-05 loss=0.3915
+[epoch 27] train_loss=0.3916 time=58.2s
+[val] IoU=65.22 F1=78.95 P=78.87 R=79.03 BF=86.47 time=2.7s
+  -> saved best (IoU=65.22)
+  ep28/40 it25/205 lr=2.27e-05 loss=0.3656
+  ep28/40 it50/205 lr=2.25e-05 loss=0.3731
+  ep28/40 it75/205 lr=2.23e-05 loss=0.3736
+  ep28/40 it100/205 lr=2.21e-05 loss=0.3731
+  ep28/40 it125/205 lr=2.19e-05 loss=0.3777
+  ep28/40 it150/205 lr=2.17e-05 loss=0.3810
+  ep28/40 it175/205 lr=2.15e-05 loss=0.3829
+  ep28/40 it200/205 lr=2.13e-05 loss=0.3827
+[epoch 28] train_loss=0.3826 time=58.3s
+[val] IoU=64.89 F1=78.71 P=79.13 R=78.30 BF=86.48 time=2.7s
+  ep29/40 it25/205 lr=2.11e-05 loss=0.3597
+  ep29/40 it50/205 lr=2.09e-05 loss=0.3795
+  ep29/40 it75/205 lr=2.07e-05 loss=0.3804
+  ep29/40 it100/205 lr=2.05e-05 loss=0.3821
+  ep29/40 it125/205 lr=2.03e-05 loss=0.3830
+  ep29/40 it150/205 lr=2.01e-05 loss=0.3811
+  ep29/40 it175/205 lr=1.99e-05 loss=0.3838
+  ep29/40 it200/205 lr=1.97e-05 loss=0.3839
+[epoch 29] train_loss=0.3831 time=58.2s
+[val] IoU=65.10 F1=78.86 P=79.08 R=78.65 BF=86.37 time=2.7s
+  ep30/40 it25/205 lr=1.95e-05 loss=0.3794
+  ep30/40 it50/205 lr=1.93e-05 loss=0.3720
+  ep30/40 it75/205 lr=1.91e-05 loss=0.3768
+  ep30/40 it100/205 lr=1.89e-05 loss=0.3762
+  ep30/40 it125/205 lr=1.87e-05 loss=0.3727
+  ep30/40 it150/205 lr=1.85e-05 loss=0.3762
+  ep30/40 it175/205 lr=1.83e-05 loss=0.3776
+  ep30/40 it200/205 lr=1.81e-05 loss=0.3800
+[epoch 30] train_loss=0.3811 time=58.2s
+[val] IoU=65.34 F1=79.03 P=77.49 R=80.64 BF=86.66 time=2.7s
+  -> saved best (IoU=65.34)
+  ep31/40 it25/205 lr=1.79e-05 loss=0.4128
+  ep31/40 it50/205 lr=1.77e-05 loss=0.4104
+  ep31/40 it75/205 lr=1.75e-05 loss=0.4049
+  ep31/40 it100/205 lr=1.73e-05 loss=0.4012
+  ep31/40 it125/205 lr=1.71e-05 loss=0.3974
+  ep31/40 it150/205 lr=1.69e-05 loss=0.3948
+  ep31/40 it175/205 lr=1.67e-05 loss=0.3926
+  ep31/40 it200/205 lr=1.65e-05 loss=0.3907
+[epoch 31] train_loss=0.3890 time=58.3s
+[val] IoU=64.63 F1=78.52 P=78.11 R=78.93 BF=86.55 time=2.7s
+  ep32/40 it25/205 lr=1.62e-05 loss=0.3898
+  ep32/40 it50/205 lr=1.60e-05 loss=0.3859
+  ep32/40 it75/205 lr=1.58e-05 loss=0.3869
+  ep32/40 it100/205 lr=1.56e-05 loss=0.3847
+  ep32/40 it125/205 lr=1.54e-05 loss=0.3820
+  ep32/40 it150/205 lr=1.52e-05 loss=0.3810
+  ep32/40 it175/205 lr=1.50e-05 loss=0.3823
+  ep32/40 it200/205 lr=1.48e-05 loss=0.3822
+[epoch 32] train_loss=0.3817 time=51.3s
+[val] IoU=65.30 F1=79.01 P=78.42 R=79.60 BF=86.73 time=2.2s
+  ep33/40 it25/205 lr=1.46e-05 loss=0.3683
+  ep33/40 it50/205 lr=1.44e-05 loss=0.3834
+  ep33/40 it75/205 lr=1.42e-05 loss=0.3758
+  ep33/40 it100/205 lr=1.40e-05 loss=0.3770
+  ep33/40 it125/205 lr=1.38e-05 loss=0.3739
+  ep33/40 it150/205 lr=1.35e-05 loss=0.3727
+  ep33/40 it175/205 lr=1.33e-05 loss=0.3768
+  ep33/40 it200/205 lr=1.31e-05 loss=0.3785
+[epoch 33] train_loss=0.3778 time=47.2s
+[val] IoU=65.34 F1=79.04 P=77.67 R=80.46 BF=86.70 time=2.4s
+  -> saved best (IoU=65.34)
+  ep34/40 it25/205 lr=1.29e-05 loss=0.3843
+  ep34/40 it50/205 lr=1.27e-05 loss=0.3842
+  ep34/40 it75/205 lr=1.25e-05 loss=0.3813
+  ep34/40 it100/205 lr=1.23e-05 loss=0.3834
+  ep34/40 it125/205 lr=1.21e-05 loss=0.3797
+  ep34/40 it150/205 lr=1.19e-05 loss=0.3808
+  ep34/40 it175/205 lr=1.17e-05 loss=0.3801
+  ep34/40 it200/205 lr=1.14e-05 loss=0.3811
+[epoch 34] train_loss=0.3800 time=46.7s
+[val] IoU=65.23 F1=78.95 P=77.82 R=80.12 BF=86.70 time=2.3s
+  ep35/40 it25/205 lr=1.12e-05 loss=0.3602
+  ep35/40 it50/205 lr=1.10e-05 loss=0.3597
+  ep35/40 it75/205 lr=1.08e-05 loss=0.3704
+  ep35/40 it100/205 lr=1.06e-05 loss=0.3738
+  ep35/40 it125/205 lr=1.04e-05 loss=0.3723
+  ep35/40 it150/205 lr=1.01e-05 loss=0.3721
+  ep35/40 it175/205 lr=9.93e-06 loss=0.3715
+  ep35/40 it200/205 lr=9.72e-06 loss=0.3723
+[epoch 35] train_loss=0.3708 time=46.8s
+[val] IoU=65.25 F1=78.97 P=78.84 R=79.11 BF=86.71 time=2.3s
+  ep36/40 it25/205 lr=9.47e-06 loss=0.3741
+  ep36/40 it50/205 lr=9.25e-06 loss=0.3723
+  ep36/40 it75/205 lr=9.04e-06 loss=0.3794
+  ep36/40 it100/205 lr=8.83e-06 loss=0.3765
+  ep36/40 it125/205 lr=8.61e-06 loss=0.3753
+  ep36/40 it150/205 lr=8.40e-06 loss=0.3729
+  ep36/40 it175/205 lr=8.18e-06 loss=0.3754
+  ep36/40 it200/205 lr=7.96e-06 loss=0.3781
+[epoch 36] train_loss=0.3764 time=46.8s
+[val] IoU=65.41 F1=79.09 P=78.21 R=79.99 BF=86.80 time=2.3s
+  -> saved best (IoU=65.41)
+  ep37/40 it25/205 lr=7.70e-06 loss=0.3923
+  ep37/40 it50/205 lr=7.48e-06 loss=0.3796
+  ep37/40 it75/205 lr=7.26e-06 loss=0.3770
+  ep37/40 it100/205 lr=7.05e-06 loss=0.3747
+  ep37/40 it125/205 lr=6.83e-06 loss=0.3700
+  ep37/40 it150/205 lr=6.60e-06 loss=0.3697
+  ep37/40 it175/205 lr=6.38e-06 loss=0.3716
+  ep37/40 it200/205 lr=6.16e-06 loss=0.3744
+[epoch 37] train_loss=0.3737 time=47.0s
+[val] IoU=65.32 F1=79.02 P=78.80 R=79.25 BF=86.81 time=2.2s
+  ep38/40 it25/205 lr=5.89e-06 loss=0.3740
+  ep38/40 it50/205 lr=5.67e-06 loss=0.3598
+  ep38/40 it75/205 lr=5.44e-06 loss=0.3653
+  ep38/40 it100/205 lr=5.21e-06 loss=0.3694
+  ep38/40 it125/205 lr=4.99e-06 loss=0.3708
+  ep38/40 it150/205 lr=4.76e-06 loss=0.3681
+  ep38/40 it175/205 lr=4.53e-06 loss=0.3680
+  ep38/40 it200/205 lr=4.29e-06 loss=0.3719
+[epoch 38] train_loss=0.3721 time=47.3s
+[val] IoU=65.42 F1=79.10 P=78.11 R=80.11 BF=86.76 time=2.3s
+  -> saved best (IoU=65.42)
+  ep39/40 it25/205 lr=4.02e-06 loss=0.3834
+  ep39/40 it50/205 lr=3.78e-06 loss=0.3857
+  ep39/40 it75/205 lr=3.54e-06 loss=0.3873
+  ep39/40 it100/205 lr=3.31e-06 loss=0.3824
+  ep39/40 it125/205 lr=3.07e-06 loss=0.3847
+  ep39/40 it150/205 lr=2.82e-06 loss=0.3836
+  ep39/40 it175/205 lr=2.58e-06 loss=0.3857
+  ep39/40 it200/205 lr=2.33e-06 loss=0.3838
+[epoch 39] train_loss=0.3830 time=46.8s
+[val] IoU=65.36 F1=79.05 P=78.31 R=79.81 BF=86.77 time=2.2s
+  ep40/40 it25/205 lr=2.03e-06 loss=0.3920
+  ep40/40 it50/205 lr=1.78e-06 loss=0.3806
+  ep40/40 it75/205 lr=1.52e-06 loss=0.3777
+  ep40/40 it100/205 lr=1.25e-06 loss=0.3801
+  ep40/40 it125/205 lr=9.85e-07 loss=0.3768
+  ep40/40 it150/205 lr=7.07e-07 loss=0.3764
+  ep40/40 it175/205 lr=4.15e-07 loss=0.3784
+  ep40/40 it200/205 lr=9.46e-08 loss=0.3782
+[epoch 40] train_loss=0.3781 time=46.8s
+[val] IoU=65.30 F1=79.01 P=78.56 R=79.46 BF=86.74 time=2.5s
+[done] segformer_b2 total 34.4 min, best val IoU=65.42
+==========================================
+  Test-set evaluation
+==========================================
+[load] D:\Project\Ò£¸Ð\building_extraction\checkpoints\unet_resnet34_best.pt
+[ckpt] best epoch 33 val={'precision': 0.7900379302046731, 'recall': 0.7741954583876092, 'f1': 0.7820364684434427, 'iou': 0.642085290882906, 'accuracy': 0.9530292222222222, 'bf': 0.863113690831904}
+[complexity] params=24.44M FLOPs=62.511906816G latency=8.91ms@512
+[test] 10 images
+[test] IoU=69.64 F1=82.10 P=83.28 R=80.96 BF=86.76
+[save] D:\Project\Ò£¸Ð\building_extraction\outputs\unet_resnet34\{args.split}_metrics.json
+[load] D:\Project\Ò£¸Ð\building_extraction\checkpoints\deeplabv3p_resnet50_best.pt
+[ckpt] best epoch 32 val={'precision': 0.7787775647663082, 'recall': 0.7754909327006709, 'f1': 0.7771307738023864, 'iou': 0.6354978579513465, 'accuracy': 0.951588, 'bf': 0.8521685457134252}
+[complexity] params=26.68M FLOPs=73.12244736G latency=11.91ms@512
+[test] 10 images
+[test] IoU=67.77 F1=80.79 P=81.70 R=79.90 BF=85.07
+[save] D:\Project\Ò£¸Ð\building_extraction\outputs\deeplabv3p_resnet50\{args.split}_metrics.json
+[load] D:\Project\Ò£¸Ð\building_extraction\checkpoints\segformer_b2_best.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `1000`.
+Loading weights:   0%|          | 0/364 [00:00<?, ?it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 364/364 [00:00<00:00, 55995.84it/s]
+[transformers] [1mSegformerForSemanticSegmentation LOAD REPORT[0m from: nvidia/mit-b2
+Key                                                     | Status     | 
+--------------------------------------------------------+------------+-
+classifier.weight                                       | UNEXPECTED | 
+classifier.bias                                         | UNEXPECTED | 
+decode_head.batch_norm.running_mean                     | MISSING    | 
+decode_head.linear_fuse.weight                          | MISSING    | 
+decode_head.batch_norm.num_batches_tracked              | MISSING    | 
+decode_head.classifier.weight                           | MISSING    | 
+decode_head.batch_norm.weight                           | MISSING    | 
+decode_head.linear_projections.{0, 1, 2, 3}.proj.bias   | MISSING    | 
+decode_head.linear_projections.{0, 1, 2, 3}.proj.weight | MISSING    | 
+decode_head.batch_norm.bias                             | MISSING    | 
+decode_head.classifier.bias                             | MISSING    | 
+decode_head.batch_norm.running_var                      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[ckpt] best epoch 38 val={'precision': 0.7811227069836707, 'recall': 0.8010645552511118, 'f1': 0.7909679578410995, 'iou': 0.6542158770494947, 'accuracy': 0.9539168888888889, 'bf': 0.8675657011237945}
+[complexity] params=27.35M FLOPs=113.156554752G latency=25.54ms@512
+[test] 10 images
+[test] IoU=70.72 F1=82.85 P=83.35 R=82.35 BF=87.44
+[save] D:\Project\Ò£¸Ð\building_extraction\outputs\segformer_b2\{args.split}_metrics.json
+==========================================
+  Visualizations
+==========================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] You passed `num_labels=1` which is incompatible to the `id2label` map of length `1000`.
+Loading weights:   0%|          | 0/364 [00:00<?, ?it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 364/364 [00:00<00:00, 60654.19it/s]
+[transformers] [1mSegformerForSemanticSegmentation LOAD REPORT[0m from: nvidia/mit-b2
+Key                                                     | Status     | 
+--------------------------------------------------------+------------+-
+classifier.weight                                       | UNEXPECTED | 
+classifier.bias                                         | UNEXPECTED | 
+decode_head.batch_norm.running_mean                     | MISSING    | 
+decode_head.batch_norm.weight                           | MISSING    | 
+decode_head.linear_projections.{0, 1, 2, 3}.proj.bias   | MISSING    | 
+decode_head.batch_norm.bias                             | MISSING    | 
+decode_head.batch_norm.running_var                      | MISSING    | 
+decode_head.linear_fuse.weight                          | MISSING    | 
+decode_head.linear_projections.{0, 1, 2, 3}.proj.weight | MISSING    | 
+decode_head.batch_norm.num_batches_tracked              | MISSING    | 
+decode_head.classifier.weight                           | MISSING    | 
+decode_head.classifier.bias                             | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[viz] D:\Project\Ò£¸Ð\building_extraction\outputs\visualizations\test_00_22828930_15.png
+[viz] D:\Project\Ò£¸Ð\building_extraction\outputs\visualizations\test_01_22828990_15.png
+[viz] D:\Project\Ò£¸Ð\building_extraction\outputs\visualizations\test_02_22829050_15.png
+[viz] D:\Project\Ò£¸Ð\building_extraction\outputs\visualizations\test_03_23429020_15.png
+[viz] D:\Project\Ò£¸Ð\building_extraction\outputs\visualizations\test_04_23429080_15.png
+[viz] D:\Project\Ò£¸Ð\building_extraction\outputs\visualizations\test_05_23578960_15.png
+done.

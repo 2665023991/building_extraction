@@ -1,0 +1,3 @@
+model: deeplabv3p_resnet50
+train:
+  lr: 1.0e-4

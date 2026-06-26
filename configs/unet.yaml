@@ -1,0 +1,3 @@
+model: unet_resnet34
+train:
+  lr: 1.0e-4

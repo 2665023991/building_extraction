@@ -1,0 +1,58 @@
+# Datasets (download via scripts/download_mass_buildings.py)
+datasets/mass_buildings/
+
+# Model weights (re-train via bash scripts/train_all.sh)
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# Outputs we don't want — keep small metrics + visualizations only
+outputs/_smoke_*/
+outputs/_test_*/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual envs
+venv/
+.venv/
+env/
+.env/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Logs (keep top-level train_all.log only)
+*.tfevents.*
+runs/
+wandb/
+mlruns/
